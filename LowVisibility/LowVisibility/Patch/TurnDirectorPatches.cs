@@ -21,7 +21,7 @@ namespace LowVisibility.Patch
         {
             if (!__runOriginal) return;
 
-            Mod.Log.Trace?.Write("TD:OEB:pre entered.");
+            Mod.Log.Trace?.Log("TD:OEB:pre entered.");
 
             // Initialize the probabilities
             ModState.InitializeCheckResults();
@@ -51,13 +51,13 @@ namespace LowVisibility.Patch
                         }
                         else
                         {
-                            Mod.Log.Debug?.Write($"  Actor:{CombatantUtils.Label(actor)} was NULL!");
+                            Mod.Log.Debug?.Log($"  Actor:{CombatantUtils.Label(actor)} was NULL!");
                         }
                     }
 
                     if (randomPlayerActor != null)
                     {
-                        Mod.Log.Debug?.Write($"Assigning actor: {CombatantUtils.Label(randomPlayerActor)} as lastActive.");
+                        Mod.Log.Debug?.Log($"Assigning actor: {CombatantUtils.Label(randomPlayerActor)} as lastActive.");
                         ModState.LastPlayerActorActivated = randomPlayerActor;
                     }
                 }
@@ -87,14 +87,14 @@ namespace LowVisibility.Patch
         {
             if (!__runOriginal) return;
 
-            Mod.Log.Info?.Write($"=== Turn Director is starting first round!");
+            Mod.Log.Info?.Log($"=== Turn Director is starting first round!");
             // Check fog state
             if (LanceSpawnerGameLogic_OnEnterActive.isObjectivesReady(ModState.Combat.ActiveContract))
             {
                 if (BattleTech.Rendering.Mood.MoodController.Instance == null)
-                    Mod.Log.Error?.Write("Mood controller was null when attempting to update after manual deploy!");
+                    Mod.Log.Error?.Log("Mood controller was null when attempting to update after manual deploy!");
 
-                Mod.Log.Info?.Write("Applying MoodController logic now that manual deploy is done.");
+                Mod.Log.Info?.Log("Applying MoodController logic now that manual deploy is done.");
                 MoodController.Instance.ApplyMoodSettings(true, false);
             }
         }
@@ -108,13 +108,13 @@ namespace LowVisibility.Patch
         {
             if (!__runOriginal) return;
 
-            Mod.Log.Trace?.Write($"TD:BNR entered");
-            Mod.ActorStateLog.Info?.Write($"=== Turn Director is beginning round: {round}");
+            Mod.Log.Trace?.Log($"TD:BNR entered");
+            Mod.ActorStateLog.Info?.Log($"=== Turn Director is beginning round: {round}");
 
             // Update the current vision for all allied and friendly units
             foreach (AbstractActor actor in __instance.Combat.AllActors)
             {
-                Mod.ActorStateLog.Info?.Write($" -- Updating actor: {actor.DistinctId()}");
+                Mod.ActorStateLog.Info?.Log($" -- Updating actor: {actor.DistinctId()}");
 
                 // If our sensors are offline, re-enable them
                 if (actor.StatCollection.ContainsStatistic(ModStats.DisableSensors))
@@ -122,12 +122,12 @@ namespace LowVisibility.Patch
 
                     if (round >= actor.StatCollection.GetValue<int>(ModStats.DisableSensors))
                     {
-                        Mod.ActorStateLog.Info?.Write($"Re-enabling sensors for {CombatantUtils.Label(actor)}");
+                        Mod.ActorStateLog.Info?.Log($"Re-enabling sensors for {CombatantUtils.Label(actor)}");
                         actor.StatCollection.RemoveStatistic(ModStats.DisableSensors);
                     }
                     else
                     {
-                        Mod.ActorStateLog.Info?.Write($"Actor: {CombatantUtils.Label(actor)} sensors are offline until: {actor.StatCollection.GetValue<int>(ModStats.DisableSensors)}");
+                        Mod.ActorStateLog.Info?.Log($"Actor: {CombatantUtils.Label(actor)} sensors are offline until: {actor.StatCollection.GetValue<int>(ModStats.DisableSensors)}");
                     }
                 }
 
@@ -136,7 +136,7 @@ namespace LowVisibility.Patch
 
                 // Print the current state of the actor
                 EWState actorState = new EWState(actor);
-                Mod.ActorStateLog.Info?.Write(actorState.ToString());
+                Mod.ActorStateLog.Info?.Log(actorState.ToString());
 
             }
 
@@ -151,9 +151,9 @@ namespace LowVisibility.Patch
                 }
             }
 
-            Mod.Log.Info?.Write($" -- CHECKING MOOD SETTINGS");
-            Mod.Log.Info?.Write($"   currentMood: {MoodController.Instance.CurrentMood?.GetFriendlyName()}");
-            Mod.Log.Info?.Write($"   moodTags: {(String.Join(",", MoodController.Instance.CurrentMood?.moodTags))}");
+            Mod.Log.Info?.Log($" -- CHECKING MOOD SETTINGS");
+            Mod.Log.Info?.Log($"   currentMood: {MoodController.Instance.CurrentMood?.GetFriendlyName()}");
+            Mod.Log.Info?.Log($"   moodTags: {(String.Join(",", MoodController.Instance.CurrentMood?.moodTags))}");
         }
     }
 
@@ -165,7 +165,7 @@ namespace LowVisibility.Patch
         {
             if (!__runOriginal) return;
 
-            Mod.Log.Debug?.Write($"TD:OCGD entered");
+            Mod.Log.Debug?.Log($"TD:OCGD entered");
             // Remove all combat state
             CombatHUD_SubscribeToMessages.OnCombatGameDestroyed(__instance.Combat);
 
@@ -188,7 +188,7 @@ namespace LowVisibility.Patch
     {
         public static void Postfix(EncounterLayerParent __instance, CombatGameState combat)
         {
-            Mod.Log.Trace?.Write($"TD:IFSPT entered");
+            Mod.Log.Trace?.Log($"TD:IFSPT entered");
             TurnDirector_OnEncounterBegin.IsFromSave = true;
         }
     }

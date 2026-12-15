@@ -15,7 +15,7 @@ namespace LowVisibility.Patch.HUD
             if (!__runOriginal) return;
 
             if (__instance == null || ___displayedActor == null) { return; }
-            Mod.Log.Trace?.Write("CHUDWP:RDW - entered.");
+            Mod.Log.Trace?.Log("CHUDWP:RDW - entered.");
 
 
             CombatHUD HUD = __instance.HUD;
@@ -35,16 +35,16 @@ namespace LowVisibility.Patch.HUD
             if (target == null) { return; }
 
             EWState attackerState = new EWState(___displayedActor);
-            Mod.Log.Debug?.Write($"Attacker ({CombatantUtils.Label(___displayedActor)} => EWState: {attackerState}");
+            Mod.Log.Debug?.Log($"Attacker ({CombatantUtils.Label(___displayedActor)} => EWState: {attackerState}");
             bool canSpotTarget = VisualLockHelper.CanSpotTarget(___displayedActor, ___displayedActor.CurrentPosition,
                 target, target.CurrentPosition, target.CurrentRotation, ___displayedActor.Combat.LOS);
             SensorScanType sensorScan = SensorLockHelper.CalculateSharedLock(target, ___displayedActor);
-            Mod.Log.Debug?.Write($"  canSpotTarget: {canSpotTarget}  sensorScan: {sensorScan}");
+            Mod.Log.Debug?.Log($"  canSpotTarget: {canSpotTarget}  sensorScan: {sensorScan}");
 
             if (target is AbstractActor targetActor)
             {
                 EWState targetState = new EWState(targetActor);
-                Mod.Log.Debug?.Write($"Target ({CombatantUtils.Label(targetActor)} => EWState: {targetState}");
+                Mod.Log.Debug?.Log($"Target ({CombatantUtils.Label(targetActor)} => EWState: {targetState}");
             }
 
         }

@@ -29,7 +29,7 @@ namespace LowVisibility.Patch
                     bool hasVisualScan = VisualLockHelper.CanSpotTarget(actor, worldPos,
                         target, target.CurrentPosition, target.CurrentRotation, target.Combat.LOS);
                     SensorScanType scanType = SensorLockHelper.CalculateSharedLock(target, actor);
-                    Mod.Log.Debug?.Write($"CHTC:RAI ~~~ LastActivated:{CombatantUtils.Label(ModState.LastPlayerActorActivated)} vs. enemy:{CombatantUtils.Label(target)} " +
+                    Mod.Log.Debug?.Log($"CHTC:RAI ~~~ LastActivated:{CombatantUtils.Label(ModState.LastPlayerActorActivated)} vs. enemy:{CombatantUtils.Label(target)} " +
                         $"at range: {range} has scanType:{scanType} visualScan:{hasVisualScan}");
 
                     // Build the CAC side-panel
@@ -39,14 +39,14 @@ namespace LowVisibility.Patch
                 // Refresh the floating icons after the player is done moving
                 foreach (ICombatant combatant in SharedState.Combat.AllActors)
                 {
-                    Mod.UILog.Debug?.Write($"Updating numFlagHex for actor: {combatant.DistinctId()}");
+                    Mod.UILog.Debug?.Log($"Updating numFlagHex for actor: {combatant.DistinctId()}");
                     if (actor.VisibilityToTargetUnit(combatant) > VisibilityLevel.None)
                     {
                         CombatHUDNumFlagHex combatHUDNumFlagHex = SharedState.CombatHUD?.InWorldMgr?.GetNumFlagForCombatant(combatant);
                         CombatHUDMarkDisplay combatHUDMarkDisplay = combatHUDNumFlagHex != null ? combatHUDNumFlagHex?.ActorInfo?.MarkDisplay : null;
                         if (combatHUDMarkDisplay != null)
                         {
-                            Mod.UILog.Debug?.Write($"  Refreshing numFlagHex");
+                            Mod.UILog.Debug?.Log($"  Refreshing numFlagHex");
                             CombatHUDMarkDisplay_RefreshInfo.RefreshMarkDisplay(combatHUDMarkDisplay, worldPos);
                         }
                     }

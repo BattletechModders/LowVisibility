@@ -17,11 +17,11 @@ namespace LowVisibility.Patch
                 return;
             }
 
-            Mod.Log.Info?.Write($"== Vehicle: {__instance.DistinctId()} updated to position: {__instance.CurrentPosition} rot: {__instance.CurrentRotation} from position: {__instance.PreviousPosition} rot: {__instance.PreviousRotation}");
+            Mod.Log.Info?.Log($"== Vehicle: {__instance.DistinctId()} updated to position: {__instance.CurrentPosition} rot: {__instance.CurrentRotation} from position: {__instance.PreviousPosition} rot: {__instance.PreviousRotation}");
             EWState actorState = new EWState(__instance);
             if (actorState.HasMimetic())
             {
-                Mod.Log.Info?.Write($"  Mimetic pips updated to: {actorState.CurrentMimeticPips()}");
+                Mod.Log.Info?.Log($"  Mimetic pips updated to: {actorState.CurrentMimeticPips()}");
             }
 
         }

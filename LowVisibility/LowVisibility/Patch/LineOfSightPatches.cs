@@ -87,7 +87,7 @@ namespace LowVisibility.Patch
         {
             if (!__runOriginal) return;
 
-            Mod.Log.Trace?.Write($"LOS:GVTTWPAR: source:{CombatantUtils.Label(source)} ==> target:{CombatantUtils.Label(target)}");
+            Mod.Log.Trace?.Log($"LOS:GVTTWPAR: source:{CombatantUtils.Label(source)} ==> target:{CombatantUtils.Label(target)}");
 
             // Skip if we aren't ready to process
             // TODO: Is this necessary anymore?
@@ -112,7 +112,7 @@ namespace LowVisibility.Patch
                 __result = sensorsVisibility;
             }
 
-            //Mod.Log.Trace?.Write($"LOS:GVTTWPAR - [{__result}] visibility for source:{CombatantUtils.Label(source)} ==> target:{CombatantUtils.Label(target)}");
+            //Mod.Log.Trace?.Log($"LOS:GVTTWPAR - [{__result}] visibility for source:{CombatantUtils.Label(source)} ==> target:{CombatantUtils.Label(target)}");
             __runOriginal = false;
         }
     }
@@ -129,7 +129,7 @@ namespace LowVisibility.Patch
                 return;
             }
 
-            Mod.Log.Trace?.Write($"LOS:GLOFU entered. ");
+            Mod.Log.Trace?.Log($"LOS:GLOFU entered. ");
 
             Vector3 forward = targetPosition - sourcePosition;
             forward.y = 0f;
@@ -286,7 +286,7 @@ namespace LowVisibility.Patch
                 __result = LineOfFireLevel.LOFBlocked;
             }
 
-            Mod.Log.Trace?.Write($"LOS:GLOFU LOS result is:{__result}");
+            Mod.Log.Trace?.Log($"LOS:GLOFU LOS result is:{__result}");
 
             __runOriginal = false;
         }
@@ -307,7 +307,7 @@ namespace LowVisibility.Patch
                 if (allies[i].VisibilityCache.VisibilityToTarget(target).VisibilityLevel >= VisibilityLevel.Blip0Minimum)
                 {
                     __result = true;
-                    Mod.Log.Trace?.Write($"Allied actor{CombatantUtils.Label(allies[i])} has LOS " +
+                    Mod.Log.Trace?.Log($"Allied actor{CombatantUtils.Label(allies[i])} has LOS " +
                         $"to target:{CombatantUtils.Label(target as AbstractActor)}, returning true.");
                     return;
                 }
@@ -317,7 +317,7 @@ namespace LowVisibility.Patch
                 ___combat.LOS.GetVisibilityToTargetWithPositionsAndRotations(attacker, position, target);
             //__result = visibilityToTargetWithPositionsAndRotations == VisibilityLevel.LOSFull;
             __result = visibilityToTargetWithPositionsAndRotations >= VisibilityLevel.Blip0Minimum;
-            Mod.Log.Trace?.Write($"Actor{CombatantUtils.Label(attacker)} has LOS? {__result} " +
+            Mod.Log.Trace?.Log($"Actor{CombatantUtils.Label(attacker)} has LOS? {__result} " +
                 $"to target:{CombatantUtils.Label(target as AbstractActor)}");
         }
     }

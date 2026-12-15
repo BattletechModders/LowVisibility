@@ -11,7 +11,7 @@ namespace LowVisibility.Patch
 
         public static void Postfix(ref CalledShotAttackOrderInfo __result, AbstractActor attackingUnit, int enemyUnitIndex)
         {
-            Mod.Log.Trace?.Write("AE:CCSLTC entered");
+            Mod.Log.Trace?.Log("AE:CCSLTC entered");
 
             ICombatant combatant = attackingUnit.BehaviorTree.enemyUnits[enemyUnitIndex];
             if (combatant is AbstractActor targetActor)
@@ -20,7 +20,7 @@ namespace LowVisibility.Patch
                 VisibilityLevel targetVisibility = attackingUnit.VisibilityToTargetUnit(targetActor);
                 if (targetVisibility < VisibilityLevel.LOSFull)
                 {
-                    Mod.Log.Info?.Write($"Target {CombatantUtils.Label(combatant)} is a blip, cannot be targeted by AI called shot");
+                    Mod.Log.Info?.Log($"Target {CombatantUtils.Label(combatant)} is a blip, cannot be targeted by AI called shot");
                     __result = null;
                     return;
                 }
@@ -30,7 +30,7 @@ namespace LowVisibility.Patch
                 SensorScanType sensorScan = SensorLockHelper.CalculateSharedLock(targetActor, attackingUnit);
                 if (sensorScan < SensorScanType.ArmorAndWeaponType && !hasVisualScan)
                 {
-                    Mod.Log.Info?.Write($"Target {CombatantUtils.Label(targetActor)} sensor info {sensorScan} is less than SurfaceScan and outside visualID, cannot be targeted by AI called shot");
+                    Mod.Log.Info?.Log($"Target {CombatantUtils.Label(targetActor)} sensor info {sensorScan} is less than SurfaceScan and outside visualID, cannot be targeted by AI called shot");
                     __result = null;
                     return;
                 }

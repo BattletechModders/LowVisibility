@@ -1,6 +1,7 @@
-﻿using IRBTModUtils.Logging;
+﻿using HBS.Logging;
 using IRTweaks.Modules.UI;
 using LowVisibility.Integration;
+using ModTek.Public;
 using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
@@ -14,61 +15,46 @@ namespace LowVisibility
     public class Mod
     {
         public const string HarmonyPackage = "us.frostraptor.LowVisibility";
-        public const string LogFilename = "low_visibility";
-        public const string LogLabel = "LOWVIS";
 
-        public static DeferringLogger Log;
-        public static DeferringLogger ActorStateLog;
-        public static DeferringLogger EffectsLog;
-        public static DeferringLogger ToHitLog;
-        public static DeferringLogger UILog;
-
+        public static NullableLogger Log = NullableLogger.GetLogger("LowVisibility", NullableLogger.TraceLogLevel);
+        public static NullableLogger ActorStateLog = NullableLogger.GetLogger("LowVisibility-ActorState", NullableLogger.TraceLogLevel);
+        public static NullableLogger EffectsLog = NullableLogger.GetLogger("LowVisibility-Effects", NullableLogger.TraceLogLevel);
+        public static NullableLogger ToHitLog = NullableLogger.GetLogger("LowVisibility-ToHit", NullableLogger.TraceLogLevel);
+        public static NullableLogger UILog = NullableLogger.GetLogger("LowVisibility-UI", NullableLogger.TraceLogLevel);
 
         public static string ModDir;
         public static ModConfig Config;
         public static ModText LocalizedText;
 
         public static string CampaignSeed;
-        public static readonly Random Random = new Random();
+        public static readonly Random Random = new();
 
-        public static void Init(string modDirectory, string settingsJSON)
+        public static void Init(string modDirectory)
         {
             ModDir = modDirectory;
+            Log.Debug?.Log($"ModDir is:{modDirectory}");
 
-            Exception settingsE = null;
             try
             {
-                Mod.Config = JsonConvert.DeserializeObject<ModConfig>(settingsJSON);
+                string settingsFile = Path.Combine(modDirectory, "settings.json");
+                using StreamReader reader = new(settingsFile);
+                string settingsText = reader.ReadToEnd();
+                Mod.Config = JsonConvert.DeserializeObject<ModConfig>(settingsText);
             }
             catch (Exception e)
             {
-                settingsE = e;
                 Mod.Config = new ModConfig();
+                Log.Warning?.Log($"Failed to read settings file!", e);
             }
             Mod.Config.Init();
-
-            Log = new DeferringLogger(modDirectory, LogFilename, LogLabel, Config.Debug, Config.Trace);
-            if (settingsE != null)
-                Log.Info?.Write($"ERROR reading settings file! Error was: {settingsE}");
-            else
-                Log.Info?.Write($"INFO: No errors reading settings file.");
-            ActorStateLog = new DeferringLogger(modDirectory, $"{LogFilename}.actorstate", LogLabel, Config.Debug, Config.Trace);
-            EffectsLog = new DeferringLogger(modDirectory, $"{LogFilename}.effects", LogLabel, Config.Debug, Config.Trace);
-            ToHitLog = new DeferringLogger(modDirectory, $"{LogFilename}.tohit", LogLabel, Config.Debug, Config.Trace);
-            UILog = new DeferringLogger(modDirectory, $"{LogFilename}.ui", LogLabel, Config.Debug, Config.Trace);
-
+            Mod.Config.LogConfig();
 
             Assembly asm = Assembly.GetExecutingAssembly();
             FileVersionInfo fvi = FileVersionInfo.GetVersionInfo(asm.Location);
-            Log.Info?.Write($"Assembly version: {fvi.FileVersion}");
-
-            // Read config
-            Log.Debug?.Write($"ModDir is:{modDirectory}");
-            Log.Debug?.Write($"mod.json settings are:({settingsJSON})");
-            Mod.Config.LogConfig();
+            Log.Info?.Log($"Assembly version: {fvi.FileVersion}");
 
             // Read localization
-            string localizationPath = Path.Combine(ModDir, "./mod_localized_text.json");
+            string localizationPath = Path.Combine(ModDir, "./localized_text.json");
             try
             {
                 string jsonS = File.ReadAllText(localizationPath);
@@ -77,22 +63,27 @@ namespace LowVisibility
             catch (Exception e)
             {
                 Mod.LocalizedText = new ModText();
-                Log.Error?.Write(e, $"Failed to read localizations from: {localizationPath} due to error!");
+                Log.Error?.Log($"Failed to read localizations from: {localizationPath} due to error!", e);
             }
 
             Harmony.CreateAndPatchAll(Assembly.GetExecutingAssembly(), HarmonyPackage);
+        }
+
+        public static void FinishedLoading()
+        {
+            Mod.Log.Info?.Log(" == LowVisibility FinishedLoading invoked");
+            // Hook all toHit modifiers
+            Mod.Log.Info?.Log(" --- Registering CAC ToHit modifiers");
+            CACToHitHooks.RegisterToHitModifiers();
 
             if (Mod.Config.Integrations.IRTweaks.CombatLogNames != CombatLogIntegration.NONE)
             {
+                Mod.Log.Info?.Log(" --- Registering UnitName modifiers");
                 CombatLog.RegisterUnitNameModifier(CombatLogIntegration.LowVisibilityCombatLogUnitNameModifier);
+
+                Mod.Log.Info?.Log(" --- Registering PilotName modifiers");
                 CombatLog.RegisterPilotNameModifier(CombatLogIntegration.LowVisibilityCombatLogPilotNameModifier);
             }
-        }
-
-        public static void FinishedLoading(List<string> loadOrder)
-        {
-            // Hook all toHit modifiers
-            CACToHitHooks.RegisterToHitModifiers();
         }
 
     }

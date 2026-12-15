@@ -6,13 +6,15 @@ namespace LowVisibility.Integration.IRTweaks
     {
         public static void LogIfEnabled(string message)
         {
-            if (Mod.Log.IsTrace) Mod.Log.Trace?.Write($"[IRTweaks-CombatLog][{GetMethod()}] {message}");
-            else if (Mod.Config.Integrations.IRTweaks.EnableLogging) Mod.Log.Info?.Write($"[IRTweaks-CombatLog][{GetMethod()}] {message}");
+            Mod.Log.Trace?.Log($"[IRTweaks-CombatLog][{GetMethod()}] {message}");
+
+            if (Mod.Config.Integrations.IRTweaks.EnableLogging) 
+                Mod.Log.Info?.Log($"[IRTweaks-CombatLog][{GetMethod()}] {message}");
         }
 
         private static string GetMethod()
         {
-            StackFrame stackFrame = new StackFrame(2);
+            StackFrame stackFrame = new(2);
             return $"{stackFrame.GetMethod().DeclaringType.Name}-{stackFrame.GetMethod().Name}";
         }
     }

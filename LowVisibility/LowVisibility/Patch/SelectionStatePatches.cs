@@ -16,7 +16,7 @@ namespace LowVisibility.Patch
         {
             if (!__runOriginal) return;
 
-            Mod.Log.Trace?.Write("SSF:PCC:PRE entered");
+            Mod.Log.Trace?.Log("SSF:PCC:PRE entered");
 
             if (__instance != null && combatant != null && combatant is AbstractActor targetActor && __instance.SelectedActor != null)
             {
@@ -25,7 +25,7 @@ namespace LowVisibility.Patch
                 bool targetIsFriendly = Combat.HostilityMatrix.IsFriendly(combatant.team.GUID, Combat.LocalPlayerTeamGuid);
                 if (targetIsFriendly)
                 {
-                    Mod.Log.Trace?.Write("Friendly target, skipping check");
+                    Mod.Log.Trace?.Log("Friendly target, skipping check");
                     return;
                 }
             }
@@ -55,7 +55,7 @@ namespace LowVisibility.Patch
                         VisibilityLevel targetVisibility = __instance.SelectedActor.VisibilityToTargetUnit(targetActor);
                         if (targetVisibility < VisibilityLevel.LOSFull)
                         {
-                            Mod.Log.Info?.Write($"Target {CombatantUtils.Label(combatant)} is a blip, cannot be targeted by called shot");
+                            Mod.Log.Info?.Log($"Target {CombatantUtils.Label(combatant)} is a blip, cannot be targeted by called shot");
                             continue;
                         }
 
@@ -64,7 +64,7 @@ namespace LowVisibility.Patch
                         SensorScanType sensorScan = SensorLockHelper.CalculateSharedLock(targetActor, __instance.SelectedActor);
                         if (sensorScan < SensorScanType.ArmorAndWeaponType && !hasVisualScan)
                         {
-                            Mod.Log.Info?.Write($"Target {CombatantUtils.Label(targetActor)} sensor info {sensorScan} is less than SurfaceScan and range:{distance} outside visualScan range, cannot be targeted by called shot");
+                            Mod.Log.Info?.Log($"Target {CombatantUtils.Label(targetActor)} sensor info {sensorScan} is less than SurfaceScan and range:{distance} outside visualScan range, cannot be targeted by called shot");
                             continue;
                         }
 
@@ -74,7 +74,7 @@ namespace LowVisibility.Patch
                     {
                         if (targetState.HasStealth() || targetState.HasMimetic())
                         {
-                            Mod.Log.Info?.Write($"Target {CombatantUtils.Label(targetActor)} has stealth, cannot be multi-targeted!");
+                            Mod.Log.Info?.Log($"Target {CombatantUtils.Label(targetActor)} has stealth, cannot be multi-targeted!");
                             continue;
                         }
 

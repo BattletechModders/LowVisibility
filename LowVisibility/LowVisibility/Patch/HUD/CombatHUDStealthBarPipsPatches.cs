@@ -15,25 +15,25 @@ namespace LowVisibility.Patch
         {
             public static void Postfix(CombatHUDStealthBarPips __instance, float current, float projected)
             {
-                Mod.Log.Trace?.Write("CHUDSBP:SV entered");
+                Mod.Log.Trace?.Log("CHUDSBP:SV entered");
 
-                Mod.Log.Trace?.Write($"StealthBarPips incoming count is: {current} with projected: {projected}");
+                Mod.Log.Trace?.Log($"StealthBarPips incoming count is: {current} with projected: {projected}");
 
                 CombatHUD HUD = __instance.HUD;
 
                 AbstractActor selectedActor = HUD.selectedUnit;
-                Mod.Log.Trace?.Write($"  selectedActor: ({CombatantUtils.Label(selectedActor)})");
+                Mod.Log.Trace?.Log($"  selectedActor: ({CombatantUtils.Label(selectedActor)})");
 
                 int floorCurrent = __instance.floorCurrent;
                 int floorLocked = __instance.floorLocked;
                 int floorProjected = __instance.floorProjected;
                 float remainder = __instance.remainder;
-                Mod.Log.Trace?.Write($"  floorCurrent: {floorCurrent} floorLocked: {floorLocked} floorProjected: {floorProjected} remainder: {remainder}");
+                Mod.Log.Trace?.Log($"  floorCurrent: {floorCurrent} floorLocked: {floorLocked} floorProjected: {floorProjected} remainder: {remainder}");
 
                 List<Graphic> pips = __instance.Pips;
                 for (int i = 0; i < pips.Count; i++)
                 {
-                    Mod.Log.Trace?.Write($"    -- pips graphic: {i} isEnabled: {pips[i].IsActive()}");
+                    Mod.Log.Trace?.Log($"    -- pips graphic: {i} isEnabled: {pips[i].IsActive()}");
                 }
             }
         }
@@ -46,13 +46,13 @@ namespace LowVisibility.Patch
             {
                 if (!__runOriginal) return;
 
-                Mod.Log.Trace?.Write("MSP:DPS entered.");
+                Mod.Log.Trace?.Log("MSP:DPS entered.");
 
                 if (actor.CurrentPosition != worldPos)
                 {
                     float distance = Vector3.Distance(actor.CurrentPosition, worldPos);
                     int steps = (int)Math.Ceiling(distance / 30f);
-                    Mod.Log.Trace?.Write($" position change for: ({CombatantUtils.Label(actor)}), moved {distance}m = {steps} steps");
+                    Mod.Log.Trace?.Log($" position change for: ({CombatantUtils.Label(actor)}), moved {distance}m = {steps} steps");
                     actor.StatCollection.Set(ModStats.MimeticCurrentSteps, steps);
                 }
             }

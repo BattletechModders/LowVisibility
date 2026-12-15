@@ -5,10 +5,6 @@ namespace LowVisibility
 
     public class ModConfig
     {
-        // If true, extra logging will be used
-        public bool Debug = false;
-        public bool Trace = false;
-
         public class IconOpts
         {
             public string ElectronicWarfare = "lv_eye-shield"; // 00aad4ff
@@ -24,12 +20,12 @@ namespace LowVisibility
             public string TargetECMShieldedMark = "lv_eye-shield";
             public string TargetActiveProbePingedMark = "lv_eye-target";
 
-            public float[] MarkColorPlayerPositive = new float[] { 1f, 0f, 0.062f, 1f };
+            public float[] MarkColorPlayerPositive = [1f, 0f, 0.062f, 1f];
             public Color PlayerPositiveMarkColor;
-            public float[] MarkColorPlayerNegative = new float[] { 0f, 0.901f, 0.098f, 1f };
+            public float[] MarkColorPlayerNegative = [0f, 0.901f, 0.098f, 1f];
             public Color PlayerNegativeMarkColor;
         }
-        public IconOpts Icons = new IconOpts();
+        public IconOpts Icons = new();
 
         public class ToggleOpts
         {
@@ -37,7 +33,7 @@ namespace LowVisibility
             public bool ShowNightVision = true;
             public bool MimeticUsesGhost = true;
         }
-        public ToggleOpts Toggles = new ToggleOpts();
+        public ToggleOpts Toggles = new();
 
         public class SensorRangeOpts
         {
@@ -62,7 +58,7 @@ namespace LowVisibility
             public float Hardcap = 1500f;
 
         }
-        public SensorRangeOpts Sensors = new SensorRangeOpts();
+        public SensorRangeOpts Sensors = new();
 
         public class VisionRangeOpts
         {
@@ -85,7 +81,7 @@ namespace LowVisibility
             public float Hardcap = 1000f;
 
         }
-        public VisionRangeOpts Vision = new VisionRangeOpts();
+        public VisionRangeOpts Vision = new();
 
         public class FogOfWarOpts
         {
@@ -95,7 +91,7 @@ namespace LowVisibility
             // If true, terrain is visible outside of the immediate fog of war boundaires
             public bool ShowTerrainThroughFogOfWar = true;
         }
-        public FogOfWarOpts FogOfWar = new FogOfWarOpts();
+        public FogOfWarOpts FogOfWar = new();
 
         public class AttackOpts
         {
@@ -106,7 +102,7 @@ namespace LowVisibility
             public float ShieldedMulti = 1.0f;
             public float JammedMulti = 1.0f;
         }
-        public AttackOpts Attack = new AttackOpts();
+        public AttackOpts Attack = new();
 
         public class ProbabilityOpts
         {
@@ -115,7 +111,8 @@ namespace LowVisibility
             // The inflection point of the probability distribution function.
             public int Mu = -1;
         }
-        public ProbabilityOpts Probability = new ProbabilityOpts();
+        public ProbabilityOpts Probability = new();
+        
         public class IntegrationOpts
         {
             public class IRTweaksOpts
@@ -125,41 +122,40 @@ namespace LowVisibility
                 // Force individual logging behaviour
                 public bool EnableLogging = false;
             }
-            public IRTweaksOpts IRTweaks = new IRTweaksOpts();
+            public IRTweaksOpts IRTweaks = new();
         }
-        public IntegrationOpts Integrations = new IntegrationOpts();
+        public IntegrationOpts Integrations = new();
 
         public void LogConfig()
         {
-            Mod.Log.Info?.Write("=== MOD CONFIG BEGIN ===");
-            Mod.Log.Info?.Write($"  DEBUG:{this.Debug} Trace:{this.Trace}");
+            Mod.Log.Info?.Log("=== MOD CONFIG BEGIN ===");
 
-            Mod.Log.Info?.Write($"  == Probability ==");
-            Mod.Log.Info?.Write($"ProbabilitySigma:{Probability.Sigma}, ProbabilityMu:{Probability.Mu}");
+            Mod.Log.Info?.Log($"  == Probability ==");
+            Mod.Log.Info?.Log($"ProbabilitySigma:{Probability.Sigma}, ProbabilityMu:{Probability.Mu}");
 
-            Mod.Log.Info?.Write($"  == Sensors ==");
-            Mod.Log.Info?.Write($"Type Ranges - Mech: {Sensors.MechRange} Trooper: {Sensors.TrooperRange} Vehicle: {Sensors.VehicleRange} Turret: {Sensors.TurretRange} UnknownType: {Sensors.UnknownRange}");
-            Mod.Log.Info?.Write($"MinimumRange: {Sensors.MinimumRange}  FirstTurnForceFailedChecks: {Sensors.SensorsOfflineAtSpawn}  MaxECMDetailsPenalty: {Sensors.MaxECMDetailsPenalty}");
+            Mod.Log.Info?.Log($"  == Sensors ==");
+            Mod.Log.Info?.Log($"Type Ranges - Mech: {Sensors.MechRange} Trooper: {Sensors.TrooperRange} Vehicle: {Sensors.VehicleRange} Turret: {Sensors.TurretRange} UnknownType: {Sensors.UnknownRange}");
+            Mod.Log.Info?.Log($"MinimumRange: {Sensors.MinimumRange}  FirstTurnForceFailedChecks: {Sensors.SensorsOfflineAtSpawn}  MaxECMDetailsPenalty: {Sensors.MaxECMDetailsPenalty}");
 
-            Mod.Log.Info?.Write($"  == Vision ==");
-            Mod.Log.Info?.Write($"Vision Ranges - Bright: {Vision.RangeBright} Dim:{Vision.RangeDim} Dark:{Vision.RangeDark}");
-            Mod.Log.Info?.Write($"Range Multis - Rain/Snow: x{Vision.RangeMultiRainSnow} Light Fog: x{Vision.RangeMultiLightFog} HeavyFog: x{Vision.RangeMultiHeavyFog}");
-            Mod.Log.Info?.Write($"Minimum range: {Vision.MinimumRange} ScanRange: {Vision.ScanRange}");
+            Mod.Log.Info?.Log($"  == Vision ==");
+            Mod.Log.Info?.Log($"Vision Ranges - Bright: {Vision.RangeBright} Dim:{Vision.RangeDim} Dark:{Vision.RangeDark}");
+            Mod.Log.Info?.Log($"Range Multis - Rain/Snow: x{Vision.RangeMultiRainSnow} Light Fog: x{Vision.RangeMultiLightFog} HeavyFog: x{Vision.RangeMultiHeavyFog}");
+            Mod.Log.Info?.Log($"Minimum range: {Vision.MinimumRange} ScanRange: {Vision.ScanRange}");
 
-            Mod.Log.Info?.Write($"  == FogOfWar ==");
-            Mod.Log.Info?.Write($"RedrawFogOfWarOnActivation: {FogOfWar.RedrawFogOfWarOnActivation}  ShowTerrainThroughFogOfWar: {FogOfWar.ShowTerrainThroughFogOfWar}");
+            Mod.Log.Info?.Log($"  == FogOfWar ==");
+            Mod.Log.Info?.Log($"RedrawFogOfWarOnActivation: {FogOfWar.RedrawFogOfWarOnActivation}  ShowTerrainThroughFogOfWar: {FogOfWar.ShowTerrainThroughFogOfWar}");
 
-            Mod.Log.Info?.Write($"  == Attacking ==");
-            //Mod.Log.Info?.Write($"Penalties - NoSensors:{Attack.NoSensorInfoPenalty} NoVisuals:{Attack.NoVisualsPenalty} BlindFire:{Attack.BlindFirePenalty}");
-            //Mod.Log.Info?.Write($"Criticals Penalty - NoSensors:{Attack.NoSensorsCriticalPenalty} NoVisuals:{Attack.NoVisualsCriticalPenalty}");
-            //Mod.Log.Info?.Write($"HeatVisionMaxBonus: {Attack.MaxHeatVisionBonus}");
+            Mod.Log.Info?.Log($"  == Attacking ==");
+            //Mod.Log.Info?.Log($"Penalties - NoSensors:{Attack.NoSensorInfoPenalty} NoVisuals:{Attack.NoVisualsPenalty} BlindFire:{Attack.BlindFirePenalty}");
+            //Mod.Log.Info?.Log($"Criticals Penalty - NoSensors:{Attack.NoSensorsCriticalPenalty} NoVisuals:{Attack.NoVisualsCriticalPenalty}");
+            //Mod.Log.Info?.Log($"HeatVisionMaxBonus: {Attack.MaxHeatVisionBonus}");
 
-            Mod.Log.Info?.Write($"  == Integrations ==");
-            Mod.Log.Info?.Write($"  -- IRTweaks --");
-            Mod.Log.Info?.Write($"CombatLogNames: {Integrations.IRTweaks.CombatLogNames} ");
-            Mod.Log.Info?.Write($"EnableLogging: {Integrations.IRTweaks.EnableLogging} ");
+            Mod.Log.Info?.Log($"  == Integrations ==");
+            Mod.Log.Info?.Log($"  -- IRTweaks --");
+            Mod.Log.Info?.Log($"CombatLogNames: {Integrations.IRTweaks.CombatLogNames} ");
+            Mod.Log.Info?.Log($"EnableLogging: {Integrations.IRTweaks.EnableLogging} ");
 
-            Mod.Log.Info?.Write("=== MOD CONFIG END ===");
+            Mod.Log.Info?.Log("=== MOD CONFIG END ===");
         }
 
         public void Init()

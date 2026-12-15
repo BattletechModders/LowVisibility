@@ -84,7 +84,7 @@ namespace LowVisibility.Integration
                 float attackMagnitude = (attacker.CurrentPosition - target.CurrentPosition).magnitude;
                 EWState attackerState = new EWState(attacker);
                 EWState targetState = new EWState(targetActor);
-                Mod.ToHitLog.Debug?.Write($"Preparing toHit from: {attacker.DistinctId()} to: {target.DistinctId()} with range: {attackMagnitude} for weapon: {weapon?.UIName}");
+                Mod.ToHitLog.Debug?.Log($"Preparing toHit from: {attacker.DistinctId()} to: {target.DistinctId()} with range: {attackMagnitude} for weapon: {weapon?.UIName}");
 
 
                 // Determine if we can visually detect the target, either from the attack position or our position
@@ -99,7 +99,7 @@ namespace LowVisibility.Integration
                 }
                 bool hasZoomVision = attackerState.HasZoomVisionToTarget(weapon, attackMagnitude, lofLevel);
                 bool canAttackWithVision = hasLOFWithinVisionRange || attackerState.HasZoomVisionToTarget(weapon, attackMagnitude, lofLevel);
-                Mod.ToHitLog.Debug?.Write($"Attacker hasLOFInRange: {hasLOFWithinVisionRange} hasZoomVision: {hasZoomVision}");
+                Mod.ToHitLog.Debug?.Log($"Attacker hasLOFInRange: {hasLOFWithinVisionRange} hasZoomVision: {hasZoomVision}");
 
                 // Calculate an eyeball + mimetic visual attack result
                 int mimeticMod = targetState.MimeticAttackMod(attackerState);
@@ -112,7 +112,7 @@ namespace LowVisibility.Integration
                 int ecmJammedAttackMod = attackerState.ECMJammedAttackMod();
                 int ecmShieldAttackMod = targetState.ECMAttackMod(attackerState);
                 int stealthAttackMod = targetState.StealthAttackMod(attackerState, weapon, attackMagnitude);
-                Mod.ToHitLog.Debug?.Write($"  Sensor attack penalties == narc: {narcAttackMod}  tag: {tagAttackMod}  ecmShield: {ecmShieldAttackMod}  stealth: {stealthAttackMod}");
+                Mod.ToHitLog.Debug?.Log($"  Sensor attack penalties == narc: {narcAttackMod}  tag: {tagAttackMod}  ecmShield: {ecmShieldAttackMod}  stealth: {stealthAttackMod}");
 
                 bool hasSensorAttack = SensorLockHelper.CalculateSharedLock(targetActor, attacker) > SensorScanType.NoInfo;
                 int sensorsAttackMod = Mod.Config.Attack.NoSensorsPenalty;
@@ -128,14 +128,14 @@ namespace LowVisibility.Integration
                 }
                 if (sensorsAttackMod > Mod.Config.Attack.NoSensorsPenalty)
                 {
-                    Mod.ToHitLog.Debug?.Write($"  Rollup of penalties {sensorsAttackMod} is > than NoSensors, defaulting to {Mod.Config.Attack.NoSensorsPenalty} ");
+                    Mod.ToHitLog.Debug?.Log($"  Rollup of penalties {sensorsAttackMod} is > than NoSensors, defaulting to {Mod.Config.Attack.NoSensorsPenalty} ");
                     hasSensorAttack = false;
                 }
 
                 // Check firing blind
                 if (!canAttackWithVision && !hasSensorAttack)
                 {
-                    Mod.ToHitLog.Debug?.Write("  Has neither visual or sensor attack, applying firing blind penalty");
+                    Mod.ToHitLog.Debug?.Log("  Has neither visual or sensor attack, applying firing blind penalty");
                     state.AddModifiers(LowVisModifierType.FiringBlind, Mod.Config.Attack.FiringBlindPenalty);
                 }
                 else
@@ -143,7 +143,7 @@ namespace LowVisibility.Integration
                     // Visual attacks
                     if (!canAttackWithVision)
                     {
-                        Mod.ToHitLog.Debug?.Write("  Neither vision or zoom has range to target, apply NoVisuals penalty");
+                        Mod.ToHitLog.Debug?.Log("  Neither vision or zoom has range to target, apply NoVisuals penalty");
                         state.AddModifiers(LowVisModifierType.NoVisuals, Mod.Config.Attack.NoVisualsPenalty);
                     }
                     else
@@ -170,7 +170,7 @@ namespace LowVisibility.Integration
 
                     if (!hasSensorAttack)
                     {
-                        Mod.ToHitLog.Debug?.Write("  Applying noSensors penalty");
+                        Mod.ToHitLog.Debug?.Log("  Applying noSensors penalty");
                         state.AddModifiers(LowVisModifierType.NoSensors, Mod.Config.Attack.NoSensorsPenalty);
                     }
                     else

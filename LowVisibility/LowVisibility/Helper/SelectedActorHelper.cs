@@ -18,7 +18,7 @@ namespace LowVisibility.Helper
             AbstractActor actor = Combat.FindActorByGUID(actorSelectedMessage.affectedObjectGuid);
             if (actor.team.IsLocalPlayer)
             {
-                Mod.Log.Info?.Write($"Updating last activated actor to: ({CombatantUtils.Label(actor)})");
+                Mod.Log.Info?.Log($"Updating last activated actor to: ({CombatantUtils.Label(actor)})");
                 ModState.LastPlayerActorActivated = actor;
 
                 EWState actorState = new EWState(actor);
@@ -56,20 +56,20 @@ namespace LowVisibility.Helper
 
         public static void OnAuraAddedMessage(MessageCenterMessage message)
         {
-            Mod.Log.Debug?.Write("SAH == ON AURA ADDED");
+            Mod.Log.Debug?.Log("SAH == ON AURA ADDED");
             AuraAddedMessage auraAddedMessage = message as AuraAddedMessage;
             AbstractActor target = Combat.FindActorByGUID(auraAddedMessage.targetID);
             AbstractActor creator = Combat.FindActorByGUID(auraAddedMessage.creatorID);
-            Mod.Log.Debug?.Write($"ON AURA ADDED: {CombatantUtils.Label(target)} from {CombatantUtils.Label(creator)}");
+            Mod.Log.Debug?.Log($"ON AURA ADDED: {CombatantUtils.Label(target)} from {CombatantUtils.Label(creator)}");
         }
 
         public static void OnAuraRemovedMessage(MessageCenterMessage message)
         {
-            Mod.Log.Debug?.Write("SAH == ON AURA REMOVED");
+            Mod.Log.Debug?.Log("SAH == ON AURA REMOVED");
             AuraRemovedMessage auraRemoveMessage = message as AuraRemovedMessage;
             AbstractActor target = Combat.FindActorByGUID(auraRemoveMessage.targetID);
             AbstractActor creator = Combat.FindActorByGUID(auraRemoveMessage.creatorID);
-            Mod.Log.Debug?.Write($"ON AURA ADDED: {CombatantUtils.Label(target)} from {CombatantUtils.Label(creator)}");
+            Mod.Log.Debug?.Log($"ON AURA ADDED: {CombatantUtils.Label(target)} from {CombatantUtils.Label(creator)}");
         }
     }
 }

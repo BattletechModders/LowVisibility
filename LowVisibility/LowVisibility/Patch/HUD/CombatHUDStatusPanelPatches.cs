@@ -20,7 +20,7 @@ namespace LowVisibility.Patch
 
         public static void Postfix(CombatHUDStatusPanel __instance, List<CombatHUDStatusIndicator> ___Buffs, List<CombatHUDStatusIndicator> ___Debuffs)
         {
-            Mod.UILog.Trace?.Write("CHUDSP:RDC - entered.");
+            Mod.UILog.Trace?.Log("CHUDSP:RDC - entered.");
             if (__instance != null && __instance.DisplayedCombatant != null)
             {
                 AbstractActor target = __instance.DisplayedCombatant as AbstractActor;
@@ -60,7 +60,7 @@ namespace LowVisibility.Patch
         {
             if (!__runOriginal) return;
 
-            Mod.UILog.Debug?.Write($"Updating StatusEffect Panel for actor: {CombatantUtils.Label(actor)}");
+            Mod.UILog.Debug?.Log($"Updating StatusEffect Panel for actor: {CombatantUtils.Label(actor)}");
 
             try
             {
@@ -71,7 +71,7 @@ namespace LowVisibility.Patch
 
                     if (effect == null || effect.EffectData == null)
                     {
-                        Mod.UILog.Warn?.Write($"Effect with id: {effect?.id} has no effectData! Effect is from creatorGUID: {effect?.creatorGUID} creatorID: {effect?.creatorID} " +
+                        Mod.UILog.Warning?.Log($"Effect with id: {effect?.id} has no effectData! Effect is from creatorGUID: {effect?.creatorGUID} creatorID: {effect?.creatorID} " +
                             $"with targetId: {effect?.targetID}");
                         continue;
                     }
@@ -80,7 +80,7 @@ namespace LowVisibility.Patch
                         (effect.EffectData.targetingData.effectTriggerType != EffectTriggerType.OnDamaged || effect.triggerCount != 0)
                         )
                     {
-                        Mod.UILog.Trace?.Write($"Adding effectId: {effect?.EffectData?.Description?.Id} with name: {effect?.EffectData?.Description?.Name}");
+                        Mod.UILog.Trace?.Log($"Adding effectId: {effect?.EffectData?.Description?.Id} with name: {effect?.EffectData?.Description?.Name}");
                         effectsOnActor.Add(effect.EffectData);
                     }
                 }
@@ -89,7 +89,7 @@ namespace LowVisibility.Patch
                 {
                     if (actor.AuraCache == null)
                     {
-                        Mod.UILog.Warn?.Write($"Actor: {CombatantUtils.Label(actor)} has a null aura cache.  This should not happen!");
+                        Mod.UILog.Warning?.Log($"Actor: {CombatantUtils.Label(actor)} has a null aura cache.  This should not happen!");
                     }
                     else
                     {
@@ -97,7 +97,7 @@ namespace LowVisibility.Patch
                         foreach (string key in dictionary.Keys)
                         {
                             List<EffectData> collection = dictionary[key];
-                            Mod.UILog.Debug?.Write("Adding collection from aura.");
+                            Mod.UILog.Debug?.Log("Adding collection from aura.");
                             effectsOnActor.AddRange(collection);
                         }
                     }
@@ -111,7 +111,7 @@ namespace LowVisibility.Patch
                     if (effectData == null || effectData.Description == null ||
                         effectData.Description.Id == null || effectData.Description.Name == null)
                     {
-                        Mod.UILog.Error?.Write($"EffectData {effectData?.Description?.Name} has no description, id, or name! Cannot process, skipping!");
+                        Mod.UILog.Error?.Log($"EffectData {effectData?.Description?.Name} has no description, id, or name! Cannot process, skipping!");
                         continue;
                     }
 
@@ -119,12 +119,12 @@ namespace LowVisibility.Patch
 
                     bool shouldShowEffect = __instance.ShouldShowEffect(effectData, specialRulesFilter);
                     bool alreadyShown = ___effectDict.ContainsKey(effectData.Description.Id);
-                    Mod.UILog.Trace?.Write($" -- Effect with name: {effectData?.Description?.Name} and Id: {effectData?.Description?.Id} has shouldShowEffect: {shouldShowEffect} and alreadyShown: {alreadyShown}");
+                    Mod.UILog.Trace?.Log($" -- Effect with name: {effectData?.Description?.Name} and Id: {effectData?.Description?.Id} has shouldShowEffect: {shouldShowEffect} and alreadyShown: {alreadyShown}");
 
                     string effectId = effectData.Description.Id;
                     if (shouldShowEffect && !alreadyShown)
                     {
-                        Mod.UILog.Trace?.Write($" -- Adding effect with name: {effectData?.Description?.Name} and Id: {effectData?.Description?.Id} to buff list.");
+                        Mod.UILog.Trace?.Log($" -- Adding effect with name: {effectData?.Description?.Name} and Id: {effectData?.Description?.Id} to buff list.");
                         int num = effectsOnActor.FindAll((EffectData x) => x.Description.Id == effectId).Count;
                         if (effectData.statisticData != null &&
                             effectData.statisticData.targetCollection == StatisticEffectData.TargetCollection.Weapon &&
@@ -154,7 +154,7 @@ namespace LowVisibility.Patch
             }
             catch (Exception e)
             {
-                Mod.UILog.Error?.Write(e, $"Failed to log status effects for actor: {CombatantUtils.Label(actor)} at position: {worldPos}");
+                Mod.UILog.Error?.Log($"Failed to log status effects for actor: {CombatantUtils.Label(actor)} at position: {worldPos}", e);
             }
 
             __runOriginal = false;
@@ -169,7 +169,7 @@ namespace LowVisibility.Patch
         public static void Postfix(CombatHUDStatusPanel __instance, AbstractActor target, Vector3 previewPos, CombatHUDStealthBarPips ___stealthDisplay)
         {
             if (___stealthDisplay == null) { return; }
-            Mod.UILog.Trace?.Write("CHUDSP:SSI:Vector3 - entered.");
+            Mod.UILog.Trace?.Log("CHUDSP:SSI:Vector3 - entered.");
 
             VfxHelper.CalculateMimeticPips(___stealthDisplay, target, previewPos);
         }
@@ -182,7 +182,7 @@ namespace LowVisibility.Patch
         public static void Postfix(CombatHUDStatusPanel __instance, AbstractActor target, float previewStealth, CombatHUDStealthBarPips ___stealthDisplay)
         {
             if (___stealthDisplay == null) { return; }
-            Mod.UILog.Trace?.Write("CHUDSP:SSI:float - entered.");
+            Mod.UILog.Trace?.Log("CHUDSP:SSI:float - entered.");
 
             VfxHelper.CalculateMimeticPips(___stealthDisplay, target);
         }
@@ -194,7 +194,7 @@ namespace LowVisibility.Patch
 
         public static void Postfix(CombatHUDStatusPanel __instance)
         {
-            Mod.UILog.Trace?.Write("CHUDSP:SAS - entered.");
+            Mod.UILog.Trace?.Log("CHUDSP:SAS - entered.");
 
             if (__instance.DisplayedCombatant != null)
             {
@@ -207,16 +207,16 @@ namespace LowVisibility.Patch
 
                 DataManager dm = __instance.DisplayedCombatant.Combat.DataManager;
 
-                Mod.UILog.Info?.Write($"Updating icon tooltips for actor: {actor.DistinctId()}");
+                Mod.UILog.Info?.Log($"Updating icon tooltips for actor: {actor.DistinctId()}");
                 bool isPlayer = actor.team == actor.Combat.LocalPlayerTeam;
-                Mod.UILog.Info?.Write($"  -- actor isPlayer: {isPlayer}");
+                Mod.UILog.Info?.Log($"  -- actor isPlayer: {isPlayer}");
                 if (isPlayer)
                 {
 
                     SVGAsset icon = dm.GetObjectOfType<SVGAsset>(Mod.Config.Icons.VisionAndSensors, BattleTechResourceType.SVGAsset);
                     Text title = new Text(Mod.LocalizedText.Tooltips[ModText.LT_TT_TITLE_VISION_AND_SENSORS]);
                     string tooltipText = BuildToolTip(actor);
-                    Mod.UILog.Info?.Write($"  -- visionAndSensors tooltip text is: {tooltipText}");
+                    Mod.UILog.Info?.Log($"  -- visionAndSensors tooltip text is: {tooltipText}");
                     showBuffIconMethod.GetValue(new object[] { icon, title, new Text(tooltipText), __instance.effectIconScale, false });
 
                     // Disable the sensors
@@ -319,7 +319,7 @@ namespace LowVisibility.Patch
 
                     SVGAsset icon = dm.GetObjectOfType<SVGAsset>(Mod.Config.Icons.ElectronicWarfare, BattleTechResourceType.SVGAsset);
                     Text title = new Text(Mod.LocalizedText.Tooltips[ModText.LT_TT_TITLE_EW]);
-                    Mod.Log.Info?.Write($"  -- effects tooltip text is: {sb}");
+                    Mod.Log.Info?.Log($"  -- effects tooltip text is: {sb}");
                     showBuffIconMethod.GetValue(new object[] { icon, title, new Text(sb.ToString()), __instance.effectIconScale, false });
                 }
 
@@ -328,7 +328,7 @@ namespace LowVisibility.Patch
 
         private static string BuildToolTip(AbstractActor actor)
         {
-            //Mod.Log.Debug?.Write($"EW State for actor:{CombatantUtils.Label(actor)} = {ewState}");
+            //Mod.Log.Debug?.Log($"EW State for actor:{CombatantUtils.Label(actor)} = {ewState}");
 
             List<string> details = new List<string>();
 

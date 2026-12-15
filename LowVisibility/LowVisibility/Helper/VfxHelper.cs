@@ -34,18 +34,18 @@ namespace LowVisibility.Helper
 
         public static void Initialize(CombatGameState cgs)
         {
-            Mod.Log.Debug?.Write("== INITIALIZING MATERIALS ==");
+            Mod.Log.Debug?.Log("== INITIALIZING MATERIALS ==");
 
             AssetBundleManager abm = cgs.DataManager.AssetBundleManager;
             GameObject ppcImpactGO = abm.GetAssetFromBundle<GameObject>("vfxPrfPrtl_weaponPPCImpact_crit", "vfx");
 
             StealthBubbleMaterial = Resources.FindObjectsOfTypeAll<Material>()
                 .FirstOrDefault(m => m.name == "vfxMatPrtl_shockwaveBlack_alpha");
-            Mod.Log.Info?.Write($" == shockwaveBlack_alpha loaded? {StealthBubbleMaterial != null}");
+            Mod.Log.Info?.Log($" == shockwaveBlack_alpha loaded? {StealthBubbleMaterial != null}");
 
             DistortionMaterial = Resources.FindObjectsOfTypeAll<Material>()
                 .FirstOrDefault(m => m.name == "vfxMatPrtl_ECMdistortionStrong");
-            Mod.Log.Info?.Write($" == vfxMatPrtl_ECMdistortionStrong loaded? {DistortionMaterial != null}");
+            Mod.Log.Info?.Log($" == vfxMatPrtl_ECMdistortionStrong loaded? {DistortionMaterial != null}");
 
             // vfxMatPrtl_distortion_distort_left or vfxMatPrtl_distortion_distort_right
             // vfxMatPrtl_ECMdistortionWeak or vfxMatPrtl_ECMdistortionStrong
@@ -58,7 +58,7 @@ namespace LowVisibility.Helper
 
             if (!actor.StatCollection.ContainsStatistic(ModStats.StealthVFXEnabled))
             {
-                Mod.Log.Debug?.Write("ENABLING SENSOR STEALTH EFFECT");
+                Mod.Log.Debug?.Log("ENABLING SENSOR STEALTH EFFECT");
 
                 ParticleSystem ps = PlayVFXAt(actor.GameRep, actor.GameRep.thisTransform, Vector3.zero, ECMBubbleBaseVFX, StealthEffectVfxId, true, Vector3.zero, false, -1f); ;
                 ps.Stop(true);
@@ -67,7 +67,7 @@ namespace LowVisibility.Helper
                 {
                     if (child.gameObject.name == "sphere")
                     {
-                        Mod.Log.Debug?.Write($"  - Configuring sphere");
+                        Mod.Log.Debug?.Log($"  - Configuring sphere");
 
                         if (actor is Mech)
                         {
@@ -94,28 +94,28 @@ namespace LowVisibility.Helper
                         // Center the sphere
                         if (actor.GameRep is MechRepresentation mr)
                         {
-                            Mod.Log.Debug?.Write($"Parent mech y positions: head: {mr.vfxHeadTransform.position.y} / " +
+                            Mod.Log.Debug?.Log($"Parent mech y positions: head: {mr.vfxHeadTransform.position.y} / " +
                                 $"torso: {mr.vfxCenterTorsoTransform.position.y} / " +
                                 $"leg: {mr.vfxLeftLegTransform.position.y}");
                             float headToTorso = mr.vfxHeadTransform.position.y - mr.vfxCenterTorsoTransform.position.y;
                             float torsoToLeg = mr.vfxCenterTorsoTransform.position.y - mr.vfxLeftLegTransform.position.y;
-                            Mod.Log.Debug?.Write($"Parent mech headToTorso:{headToTorso} / torsoToLeg:{torsoToLeg}");
+                            Mod.Log.Debug?.Log($"Parent mech headToTorso:{headToTorso} / torsoToLeg:{torsoToLeg}");
 
                             child.gameObject.transform.position = mr.vfxCenterTorsoTransform.position;
                             child.gameObject.transform.localPosition = new Vector3(0f, headToTorso * 2, 2f);
-                            Mod.Log.Debug?.Write($"Centering sphere on mech torso at position: {mr.TorsoAttach.position}");
+                            Mod.Log.Debug?.Log($"Centering sphere on mech torso at position: {mr.TorsoAttach.position}");
                         }
                         else if (actor.GameRep is VehicleRepresentation vr)
                         {
                             child.gameObject.transform.position = vr.BodyAttach.position;
                             child.gameObject.transform.localPosition = new Vector3(0f, 0f, 2f);
-                            Mod.Log.Debug?.Write($"Centering sphere on vehicle body at position: {vr.BodyAttach.position}");
+                            Mod.Log.Debug?.Log($"Centering sphere on vehicle body at position: {vr.BodyAttach.position}");
                         }
                         else if (actor.GameRep is TurretRepresentation tr)
                         {
                             child.gameObject.transform.position = tr.BodyAttach.position;
                             child.gameObject.transform.localPosition = new Vector3(0f, 0f, 2f);
-                            Mod.Log.Debug?.Write($"Centering sphere on turret body at position: {tr.BodyAttach.position}");
+                            Mod.Log.Debug?.Log($"Centering sphere on turret body at position: {tr.BodyAttach.position}");
                         }
 
                         ParticleSystemRenderer spherePSR = child.gameObject.transform.GetComponent<ParticleSystemRenderer>();
@@ -139,7 +139,7 @@ namespace LowVisibility.Helper
 
             if (actor.StatCollection.ContainsStatistic(ModStats.StealthVFXEnabled))
             {
-                Mod.Log.Debug?.Write("DISABLING SENSOR STEALTH EFFECT");
+                Mod.Log.Debug?.Log("DISABLING SENSOR STEALTH EFFECT");
 
                 actor.GameRep.StopManualPersistentVFX(StealthEffectVfxId);
 
@@ -154,7 +154,7 @@ namespace LowVisibility.Helper
 
             if (!actor.StatCollection.ContainsStatistic(ModStats.MimeticVFXEnabled))
             {
-                Mod.Log.Debug?.Write("ENABLING MIMETIC EFFECT");
+                Mod.Log.Debug?.Log("ENABLING MIMETIC EFFECT");
 
                 ParticleSystem ps = PlayVFXAt(actor.GameRep, actor.GameRep.thisTransform, Vector3.zero, ECMBubbleBaseVFX, MimeticEffectVfxId, true, Vector3.zero, false, -1f); ;
                 ps.Stop(true);
@@ -163,7 +163,7 @@ namespace LowVisibility.Helper
                 {
                     if (child.gameObject.name == "sphere rumble")
                     {
-                        Mod.Log.Trace?.Write($"  - Configuring sphere rumble");
+                        Mod.Log.Trace?.Log($"  - Configuring sphere rumble");
 
 
                         if (actor is Mech)
@@ -204,23 +204,23 @@ namespace LowVisibility.Helper
                         {
                             float headToTorso = mr.vfxHeadTransform.position.y - mr.vfxCenterTorsoTransform.position.y;
                             float torsoToLeg = mr.vfxCenterTorsoTransform.position.y - mr.vfxLeftLegTransform.position.y;
-                            Mod.Log.Trace?.Write($"Parent mech headToTorso:{headToTorso} / torsoToLeg:{torsoToLeg}");
+                            Mod.Log.Trace?.Log($"Parent mech headToTorso:{headToTorso} / torsoToLeg:{torsoToLeg}");
 
                             child.gameObject.transform.position = mr.vfxCenterTorsoTransform.position;
                             child.gameObject.transform.localPosition = new Vector3(0f, headToTorso * 2, 2f);
-                            Mod.Log.Debug?.Write($"Centering sphere on mech torso at position: {mr.TorsoAttach.position}");
+                            Mod.Log.Debug?.Log($"Centering sphere on mech torso at position: {mr.TorsoAttach.position}");
                         }
                         else if (actor.GameRep is VehicleRepresentation vr)
                         {
                             child.gameObject.transform.position = vr.BodyAttach.position;
                             child.gameObject.transform.localPosition = new Vector3(0f, 0f, 2f);
-                            Mod.Log.Debug?.Write($"Centering sphere on vehicle body at position: {vr.BodyAttach.position}");
+                            Mod.Log.Debug?.Log($"Centering sphere on vehicle body at position: {vr.BodyAttach.position}");
                         }
                         else if (actor.GameRep is TurretRepresentation tr)
                         {
                             child.gameObject.transform.position = tr.BodyAttach.position;
                             child.gameObject.transform.localPosition = new Vector3(0f, 0f, 2f);
-                            Mod.Log.Debug?.Write($"Centering sphere on turret body at position: {tr.BodyAttach.position}");
+                            Mod.Log.Debug?.Log($"Centering sphere on turret body at position: {tr.BodyAttach.position}");
                         }
 
 
@@ -236,7 +236,7 @@ namespace LowVisibility.Helper
 
                 if (Mod.Config.Toggles.MimeticUsesGhost)
                 {
-                    Mod.Log.Debug?.Write($"Enabling GhostWeak VFX on actor: {CombatantUtils.Label(actor)}");
+                    Mod.Log.Debug?.Log($"Enabling GhostWeak VFX on actor: {CombatantUtils.Label(actor)}");
                     PilotableActorRepresentation par = actor.GameRep as PilotableActorRepresentation;
                     par.BlipObjectGhostStrong.SetActive(false);
                     par.BlipObjectGhostWeak.SetActive(true);
@@ -254,13 +254,13 @@ namespace LowVisibility.Helper
             if (actor.StatCollection.ContainsStatistic(ModStats.MimeticVFXEnabled))
             {
 
-                Mod.Log.Debug?.Write("DISABLING MIMETIC EFFECT");
+                Mod.Log.Debug?.Log("DISABLING MIMETIC EFFECT");
 
                 actor.GameRep.StopManualPersistentVFX(MimeticEffectVfxId);
 
                 if (Mod.Config.Toggles.MimeticUsesGhost)
                 {
-                    Mod.Log.Debug?.Write($"Disabling GhostWeak VFX on actor: {CombatantUtils.Label(actor)}");
+                    Mod.Log.Debug?.Log($"Disabling GhostWeak VFX on actor: {CombatantUtils.Label(actor)}");
                     PilotableActorRepresentation par = actor.GameRep as PilotableActorRepresentation;
                     par.BlipObjectGhostStrong.SetActive(false);
                     par.BlipObjectGhostWeak.SetActive(false);
@@ -275,7 +275,7 @@ namespace LowVisibility.Helper
             // Skip if the green effect is disabled
             if (!Mod.Config.Toggles.ShowNightVision) { return; }
 
-            Mod.Log.Debug?.Write($"Enabling night vision effect.");
+            Mod.Log.Debug?.Log($"Enabling night vision effect.");
 
             ModState.IsNightVisionEffect = true;
             
@@ -316,7 +316,7 @@ namespace LowVisibility.Helper
             // Skip if the green effect is disabled
             if (!Mod.Config.Toggles.ShowNightVision) { return; }
 
-            Mod.Log.Debug?.Write($"Disabling night vision effect.");
+            Mod.Log.Debug?.Log($"Disabling night vision effect.");
             
             ModState.IsNightVisionEffect = false;
             
@@ -352,11 +352,11 @@ namespace LowVisibility.Helper
             FogOfWarSystem fowSystem = LazySingletonBehavior<FogOfWarView>.Instance.FowSystem;
             if (fowSystem == null)
             {
-                Mod.Log.Error?.Write("FogOfWarSystem could not be found - this should never happen!");
+                Mod.Log.Error?.Log("FogOfWarSystem could not be found - this should never happen!");
                 return;
             }
 
-            Mod.Log.Debug?.Write($"Redrawing FOW for actor: {CombatantUtils.Label(activeActor)}");
+            Mod.Log.Debug?.Log($"Redrawing FOW for actor: {CombatantUtils.Label(activeActor)}");
 
             List<AbstractActor> viewers = fowSystem.viewers;
             viewers.Clear();
@@ -403,10 +403,10 @@ namespace LowVisibility.Helper
         public static void CalculateMimeticPips(CombatHUDStealthBarPips stealthDisplay, AbstractActor actor, float distanceMoved)
         {
             EWState actorState = new EWState(actor);
-            Mod.Log.Trace?.Write($"Calculating mimeticPips for Actor: {CombatantUtils.Label(actor)}");
+            Mod.Log.Trace?.Log($"Calculating mimeticPips for Actor: {CombatantUtils.Label(actor)}");
 
             int stepsMoved = (int)Math.Ceiling(distanceMoved / 30f);
-            Mod.Log.Trace?.Write($"  stepsMoved: {stepsMoved} = distanceMoved: {distanceMoved} / 30");
+            Mod.Log.Trace?.Log($"  stepsMoved: {stepsMoved} = distanceMoved: {distanceMoved} / 30");
 
             // Update # of pips
             int maxPips = actorState.MaxMimeticPips();

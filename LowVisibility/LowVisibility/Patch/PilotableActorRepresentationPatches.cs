@@ -13,13 +13,13 @@ namespace LowVisibility.Patch
     {
         public static void Postfix(PilotableActorRepresentation __instance, VisibilityLevel newLevel)
         {
-            Mod.Log.Trace?.Write("PAR:OPVC entered.");
+            Mod.Log.Trace?.Log("PAR:OPVC entered.");
 
             AbstractActor parentActor = __instance.parentActor;
 
             if (parentActor == null)
             {
-                Mod.Log.Trace?.Write($"ParentActor is null, skipping!");
+                Mod.Log.Trace?.Log($"ParentActor is null, skipping!");
                 return;
             }
 
@@ -50,11 +50,11 @@ namespace LowVisibility.Patch
             }
             else if (newLevel >= VisibilityLevel.Blip0Minimum)
             {
-                Mod.Log.Debug?.Write($"Actor: {CombatantUtils.Label(parentActor)} has changed player visibility to: {newLevel}");
+                Mod.Log.Debug?.Log($"Actor: {CombatantUtils.Label(parentActor)} has changed player visibility to: {newLevel}");
 
                 if (parentActor.team.IsFriendly(parentActor.Combat.LocalPlayerTeam))
                 {
-                    Mod.Log.Debug?.Write($" Target actor is friendly, forcing blip off");
+                    Mod.Log.Debug?.Log($" Target actor is friendly, forcing blip off");
                     if (__instance.BlipObjectUnknown != null) __instance.BlipObjectUnknown.SetActive(false);
                 }
                 else
@@ -62,7 +62,7 @@ namespace LowVisibility.Patch
                     // Because Blip1 corresponds to ArmorAndWeapon, go ahead and show the model as the chassis is 'known'
                     if (newLevel >= VisibilityLevel.Blip1Type)
                     {
-                        Mod.Log.Debug?.Write($" Actor is a foe,  disabling the identified blip and showing the object");
+                        Mod.Log.Debug?.Log($" Actor is a foe,  disabling the identified blip and showing the object");
                         __instance.VisibleObject.SetActive(true);
                         if (__instance.BlipObjectIdentified != null) __instance.BlipObjectIdentified.SetActive(false);
 
@@ -82,7 +82,7 @@ namespace LowVisibility.Patch
         {
             if (!__runOriginal) return;
 
-            //Mod.Log.Debug?.Write($" UPDATE BLIPS INVOKED");
+            //Mod.Log.Debug?.Log($" UPDATE BLIPS INVOKED");
             if (__instance.BlipObjectUnknown.activeSelf && __instance.VisibleObject.activeSelf
                 && !__instance.BlipObjectIdentified.activeSelf)
             {

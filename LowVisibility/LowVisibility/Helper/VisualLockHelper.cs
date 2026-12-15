@@ -49,7 +49,7 @@ namespace LowVisibility.Helper
                 float absolutes = VisualLockHelper.GetAllSpotterAbsolutes(source);
 
                 visualRange = visionRange * multipliers + absolutes;
-                //Mod.Log.Trace?.Write($" -- source:{CombatantUtils.Label(source)} has spotting " +
+                //Mod.Log.Trace?.Log($" -- source:{CombatantUtils.Label(source)} has spotting " +
                 //    $"multi:x{multipliers} absolutes:{absolutes} visionRange:{visionRange}");
             }
 
@@ -84,7 +84,7 @@ namespace LowVisibility.Helper
 
             if (Mod.Log.Trace != null)
             {
-                Mod.Log.Trace?.Write(
+                Mod.Log.Trace?.Log(
                     $" -- source:{CombatantUtils.Label(source)} adjusted spotterRange: {modifiedRange}m");
             }
 
@@ -148,7 +148,7 @@ namespace LowVisibility.Helper
             float targetVisibility = baseVisMulti * shutdownVisMulti * spottingVisibilityMultiplier * mimeticMod * targetDesignMaskMod;
             if (Mod.Log.Trace != null)
             {
-                Mod.Log.Trace?.Write($" Actor: {CombatantUtils.Label(target)} has visibility: {targetVisibility} = " +
+                Mod.Log.Trace?.Log($" Actor: {CombatantUtils.Label(target)} has visibility: {targetVisibility} = " +
                                      $"baseVisMulti: {baseVisMulti} * shutdownVisMulti: {shutdownVisMulti} * spottingVisibilityMultiplier: {spottingVisibilityMultiplier} " +
                                      $"* visionStealthMod: {mimeticMod} * designMaskMod: {targetDesignMaskMod}");
             }
@@ -177,7 +177,7 @@ namespace LowVisibility.Helper
 
             float spottingRangeVsTarget = VisualLockHelper.GetAdjustedSpotterRange(source, target);
             float distance = Vector3.Distance(sourcePos, targetPos);
-            //Mod.Log.Info?.Write($" COMPARING SPOTTING_RANGE: {spottingRangeVsTarget} VS DISTANCE: {distance}");
+            //Mod.Log.Info?.Log($" COMPARING SPOTTING_RANGE: {spottingRangeVsTarget} VS DISTANCE: {distance}");
 
             // Check range first
             if (distance > spottingRangeVsTarget)

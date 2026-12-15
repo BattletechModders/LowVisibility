@@ -47,7 +47,7 @@ namespace LowVisibility.Patch
 
         public static void OnActorTargeted(MessageCenterMessage message)
         {
-            Mod.Log.Trace?.Write("CHUD:STM:OAT - entered.");
+            Mod.Log.Trace?.Log("CHUD:STM:OAT - entered.");
 
             ActorTargetedMessage actorTargetedMessage = message as ActorTargetedMessage;
             if (message == null || actorTargetedMessage == null || actorTargetedMessage.affectedObjectGuid == null) return; // Nothing to do, bail
@@ -59,18 +59,18 @@ namespace LowVisibility.Patch
             {
                 if (CombatHUD.Combat.LocalPlayerTeam.VisibilityToTarget(combatant) >= VisibilityLevel.Blip0Minimum)
                 {
-                    Mod.Log.Trace?.Write("CombatHUD:SubscribeToMessages:OnActorTargeted - Visibility >= Blip0, showing target.");
+                    Mod.Log.Trace?.Log("CombatHUD:SubscribeToMessages:OnActorTargeted - Visibility >= Blip0, showing target.");
                     CombatHUD.ShowTarget(combatant);
                 }
                 else
                 {
-                    Mod.Log.Trace?.Write("CombatHUD:SubscribeToMessages:OnActorTargeted - Visibility < Blip0, hiding target.");
+                    Mod.Log.Trace?.Log("CombatHUD:SubscribeToMessages:OnActorTargeted - Visibility < Blip0, hiding target.");
                 }
             }
             catch (Exception e)
             {
-                Mod.Log.Error?.Write($"Failed to display HUD target: {CombatantUtils.Label(combatant)}!");
-                Mod.Log.Error?.Write(e);
+                Mod.Log.Error?.Log($"Failed to display HUD target: {CombatantUtils.Label(combatant)}!");
+                Mod.Log.Error?.Log(e);
             }
         }
     }

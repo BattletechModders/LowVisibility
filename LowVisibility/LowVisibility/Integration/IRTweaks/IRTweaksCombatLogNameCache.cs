@@ -26,7 +26,7 @@ namespace LowVisibility.Integration
             ModState.CombatLogIntegrationNameCache.TryGetValue(key, out CombatLogNameCacheEntry cacheEntry);
             if (cacheEntry == null)
             {
-                Mod.Log.Trace?.Write($"No cache entry for key: {key}");
+                Mod.Log.Trace?.Log($"No cache entry for key: {key}");
                 return false;
             }
 

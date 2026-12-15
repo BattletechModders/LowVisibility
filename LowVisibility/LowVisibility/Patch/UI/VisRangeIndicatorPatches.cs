@@ -14,7 +14,7 @@ namespace LowVisibility.Patch.UI
     {
         public static void Postfix(VisRangeIndicator __instance, bool visible)
         {
-            Mod.Log.Trace?.Write("VRI:SDV - invoked!");
+            Mod.Log.Trace?.Log("VRI:SDV - invoked!");
             VisRangeState.VisRangeProjector.SetActive(visible);
         }
     }
@@ -24,10 +24,10 @@ namespace LowVisibility.Patch.UI
     {
         public static void Postfix(VisRangeIndicator __instance)
         {
-            Mod.Log.Trace?.Write("VRI:I - invoked!");
+            Mod.Log.Trace?.Log("VRI:I - invoked!");
             Transform projectorTransform = __instance.gameObject.transform.Find("VisRangeProjector");
             if (projectorTransform != null) VisRangeState.VisRangeProjector = projectorTransform.gameObject;
-            else Mod.Log.Warn?.Write("FAILED TO FIND VisRangeProjector transform!");
+            else Mod.Log.Warning?.Log("FAILED TO FIND VisRangeProjector transform!");
         }
     }
 
@@ -36,7 +36,7 @@ namespace LowVisibility.Patch.UI
     {
         public static void Postfix(VisRangeIndicator __instance)
         {
-            Mod.Log.Trace?.Write("VRI:OD - invoked!");
+            Mod.Log.Trace?.Log("VRI:OD - invoked!");
             VisRangeState.VisRangeProjector = null;
         }
     }

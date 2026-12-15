@@ -49,11 +49,11 @@ namespace LowVisibility.Helper
 
         public static MapConfig ParseCurrentMap()
         {
-            Mod.Log.Info?.Write(" -- PARSING CURRENT MAP");
+            Mod.Log.Info?.Log(" -- PARSING CURRENT MAP");
 
             MoodController moodController = MoodController.Instance;
             MoodSettings moodSettings = moodController?.CurrentMood;
-            Mod.Log.Info?.Write($"   currentMood: {moodSettings.GetFriendlyName()}");
+            Mod.Log.Info?.Log($"   currentMood: {moodSettings.GetFriendlyName()}");
 
             TagSet moodTags = moodSettings?.moodTags;
             if (moodTags == null || moodTags.IsEmpty)
@@ -65,11 +65,11 @@ namespace LowVisibility.Helper
                 };
             }
 
-            Mod.Log.Debug?.Write($"  - Parsing current map for mod config");
+            Mod.Log.Debug?.Log($"  - Parsing current map for mod config");
             MapConfig mapConfig = new MapConfig();
 
             String allTags = String.Join(", ", moodTags.ToArray());
-            Mod.Log.Debug?.Write($"  - All mood tags are: {allTags}");
+            Mod.Log.Debug?.Log($"  - All mood tags are: {allTags}");
 
             float baseVision = Mod.Config.Vision.RangeBright;
 
@@ -81,7 +81,7 @@ namespace LowVisibility.Helper
                     case "mood_timeNoon":
                     case "mood_timeAfternoon":
                     case "mood_timeDay":
-                        Mod.Log.Debug?.Write($"  - {tag}");
+                        Mod.Log.Debug?.Log($"  - {tag}");
                         mapConfig.isDay = true;
                         mapConfig.isDim = false;
                         mapConfig.isDark = false;
@@ -89,7 +89,7 @@ namespace LowVisibility.Helper
                     case "mood_timeSunrise":
                     case "mood_timeSunset":
                     case "mood_timeTwilight":
-                        Mod.Log.Debug?.Write($"  - {tag}");
+                        Mod.Log.Debug?.Log($"  - {tag}");
                         if (baseVision > Mod.Config.Vision.RangeDim)
                         {
                             baseVision = Mod.Config.Vision.RangeDim;
@@ -99,7 +99,7 @@ namespace LowVisibility.Helper
                         }
                         break;
                     case "mood_timeNight":
-                        Mod.Log.Debug?.Write($"  - {tag}");
+                        Mod.Log.Debug?.Log($"  - {tag}");
                         if (baseVision > Mod.Config.Vision.RangeDark)
                         {
                             baseVision = Mod.Config.Vision.RangeDark;
@@ -109,7 +109,7 @@ namespace LowVisibility.Helper
                         }
                         break;
                     case "mood_weatherRain":
-                        Mod.Log.Debug?.Write($"  - {tag}");
+                        Mod.Log.Debug?.Log($"  - {tag}");
                         if (mapConfig.visionMulti > Mod.Config.Vision.RangeMultiRainSnow)
                         {
                             mapConfig.visionMulti = Mod.Config.Vision.RangeMultiRainSnow;
@@ -117,7 +117,7 @@ namespace LowVisibility.Helper
                         }
                         break;
                     case "mood_weatherSnow":
-                        Mod.Log.Debug?.Write($"  - {tag}");
+                        Mod.Log.Debug?.Log($"  - {tag}");
                         if (mapConfig.visionMulti > Mod.Config.Vision.RangeMultiRainSnow)
                         {
                             mapConfig.visionMulti = Mod.Config.Vision.RangeMultiRainSnow;
@@ -125,7 +125,7 @@ namespace LowVisibility.Helper
                         }
                         break;
                     case "mood_fogLight":
-                        Mod.Log.Debug?.Write($"  - {tag}");
+                        Mod.Log.Debug?.Log($"  - {tag}");
                         if (mapConfig.visionMulti > Mod.Config.Vision.RangeMultiLightFog)
                         {
                             mapConfig.visionMulti = Mod.Config.Vision.RangeMultiLightFog;
@@ -133,7 +133,7 @@ namespace LowVisibility.Helper
                         }
                         break;
                     case "mood_fogHeavy":
-                        Mod.Log.Debug?.Write($"  - {tag}");
+                        Mod.Log.Debug?.Log($"  - {tag}");
                         if (mapConfig.visionMulti > Mod.Config.Vision.RangeMultiHeavyFog)
                         {
                             mapConfig.visionMulti = Mod.Config.Vision.RangeMultiHeavyFog;
@@ -147,14 +147,14 @@ namespace LowVisibility.Helper
 
             // Calculate normal vision range
             float visRange = (float)Math.Ceiling(baseVision * mapConfig.visionMulti);
-            Mod.Log.Info?.Write($"  Calculating vision range as Math.Ceil(baseVision:{baseVision} * visionMulti:{mapConfig.visionMulti}) = visRange:{visRange}.");
+            Mod.Log.Info?.Log($"  Calculating vision range as Math.Ceil(baseVision:{baseVision} * visionMulti:{mapConfig.visionMulti}) = visRange:{visRange}.");
             if (visRange < Mod.Config.Vision.MinimumRange)
             {
                 visRange = Mod.Config.Vision.MinimumRange;
             }
             mapConfig.spotterRange = visRange;
             mapConfig.visualIDRange = Math.Min(visRange, Mod.Config.Vision.ScanRange);
-            Mod.Log.Info?.Write($"Map vision range = visual:{mapConfig.spotterRange} / visualScan:{mapConfig.visualIDRange}");
+            Mod.Log.Info?.Log($"Map vision range = visual:{mapConfig.spotterRange} / visualScan:{mapConfig.visualIDRange}");
 
             // Calculate night vision range
             if (mapConfig.isDark)
@@ -166,7 +166,7 @@ namespace LowVisibility.Helper
                 }
                 mapConfig.nightVisionSpotterRange = nightVisRange;
                 mapConfig.nightVisionVisualIDRange = Math.Min(nightVisRange, Mod.Config.Vision.ScanRange);
-                Mod.Log.Info?.Write($"Map night vision range = visual:{mapConfig.nightVisionSpotterRange} / visualScan:{mapConfig.nightVisionVisualIDRange}");
+                Mod.Log.Info?.Log($"Map night vision range = visual:{mapConfig.nightVisionSpotterRange} / visualScan:{mapConfig.nightVisionVisualIDRange}");
             }
 
             return mapConfig;

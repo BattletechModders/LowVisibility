@@ -106,8 +106,8 @@ namespace LowVisibility.Integration
             }
             catch (Exception e)
             {
-                Mod.Log.Error?.Write(e, $"Failed to initialize CAC SidePanel for source: {CombatantUtils.Label(source)} and " +
-                    $"target: {CombatantUtils.Label(target)}!");
+                Mod.Log.Error?.Log( $"Failed to initialize CAC SidePanel for source: {CombatantUtils.Label(source)} and " +
+                    $"target: {CombatantUtils.Label(target)}!", e);
             }
 
         }

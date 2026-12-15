@@ -14,12 +14,12 @@ namespace LowVisibility.Patch
         {
             if (!__runOriginal) return;
 
-            Mod.Log.Trace?.Write("MC:CCE:pre entered.");
+            Mod.Log.Trace?.Log("MC:CCE:pre entered.");
 
             // State indicates whether a stealth effect was found
             __state = false;
 
-            Mod.Log.Debug?.Write($" Cancelling effects from component: ({__instance.Name}) on actor: ({CombatantUtils.Label(__instance.parent)})");
+            Mod.Log.Debug?.Log($" Cancelling effects from component: ({__instance.Name}) on actor: ({CombatantUtils.Label(__instance.parent)})");
             for (int i = 0; i < __instance.createdEffectIDs.Count; i++)
             {
                 List<Effect> allEffectsWithID = __instance.parent.Combat.EffectManager.GetAllEffectsWithID(__instance.createdEffectIDs[i]);
@@ -27,7 +27,7 @@ namespace LowVisibility.Patch
                 {
                     if (effect.EffectData.effectType == EffectType.StatisticEffect && ModStats.IsStealthStat(effect.EffectData.statisticData.statName))
                     {
-                        Mod.Log.Debug?.Write($" -- Found stealth effect to cancel: ({effect.EffectData.Description.Id})");
+                        Mod.Log.Debug?.Log($" -- Found stealth effect to cancel: ({effect.EffectData.Description.Id})");
                         __state = true;
                     }
                 }
@@ -36,11 +36,11 @@ namespace LowVisibility.Patch
 
         public static void Postfix(MechComponent __instance, bool __state)
         {
-            Mod.Log.Trace?.Write("MC:CCE:post entered.");
+            Mod.Log.Trace?.Log("MC:CCE:post entered.");
 
             if (__state)
             {
-                Mod.Log.Debug?.Write($" Stealth effect was cancelled, parent visibility needs refreshed.");
+                Mod.Log.Debug?.Log($" Stealth effect was cancelled, parent visibility needs refreshed.");
 
                 EWState parentState = new EWState(__instance.parent);
                 PilotableActorRepresentation par = __instance.parent.GameRep as PilotableActorRepresentation;
@@ -74,9 +74,9 @@ namespace LowVisibility.Patch
     //public static class MechComponent_DamageComponent {
 
     //    public static void Postfix(MechComponent __instance, WeaponHitInfo hitInfo, ComponentDamageLevel damageLevel, bool applyEffects) {
-    //        Mod.Log.Trace?.Write("MC:DC:post entered.");
+    //        Mod.Log.Trace?.Log("MC:DC:post entered.");
 
-    //        Mod.Log.Debug?.Write($" Damaging component: ({__instance.Name}) on actor: ({CombatantUtils.Label(__instance.parent)} from hitInfo: {hitInfo.targetId}" +
+    //        Mod.Log.Debug?.Log($" Damaging component: ({__instance.Name}) on actor: ({CombatantUtils.Label(__instance.parent)} from hitInfo: {hitInfo.targetId}" +
     //            $" applying damageLevel: {damageLevel} with applyEffects: {applyEffects}");
     //    }
     //}

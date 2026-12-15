@@ -173,13 +173,13 @@ namespace LowVisibility.Object
                     }
                     catch (Exception)
                     {
-                        Mod.Log.Info?.Write($"Failed to tokenize StealthEffect value: ({rawValue}). Discarding!");
+                        Mod.Log.Info?.Log($"Failed to tokenize StealthEffect value: ({rawValue}). Discarding!");
                         stealth = null;
                     }
                 }
                 else
                 {
-                    Mod.Log.Info?.Write($"WARNING: Invalid StealthEffect value: ({rawValue}) found. Discarding!");
+                    Mod.Log.Info?.Log($"WARNING: Invalid StealthEffect value: ({rawValue}) found. Discarding!");
                 }
             }
 
@@ -202,13 +202,13 @@ namespace LowVisibility.Object
                     }
                     catch (Exception)
                     {
-                        Mod.Log.Info?.Write($"Failed to tokenize Mimetic value: ({rawValue}). Discarding!");
+                        Mod.Log.Info?.Log($"Failed to tokenize Mimetic value: ({rawValue}). Discarding!");
                         mimetic = null;
                     }
                 }
                 else
                 {
-                    Mod.Log.Info?.Write($"WARNING: Invalid Mimetic value: ({rawValue}) found. Discarding!");
+                    Mod.Log.Info?.Log($"WARNING: Invalid Mimetic value: ({rawValue}) found. Discarding!");
                 }
             }
 
@@ -225,13 +225,13 @@ namespace LowVisibility.Object
                     }
                     catch (Exception)
                     {
-                        Mod.Log.Info?.Write($"Failed to tokenize ZoomAttack value: ({rawValue}). Discarding!");
+                        Mod.Log.Info?.Log($"Failed to tokenize ZoomAttack value: ({rawValue}). Discarding!");
                         zoomAttack = null;
                     }
                 }
                 else
                 {
-                    Mod.Log.Info?.Write($"WARNING: Invalid ZoomAttack value: ({rawValue}) found. Discarding!");
+                    Mod.Log.Info?.Log($"WARNING: Invalid ZoomAttack value: ({rawValue}) found. Discarding!");
                 }
             }
 
@@ -256,13 +256,13 @@ namespace LowVisibility.Object
                     }
                     catch (Exception)
                     {
-                        Mod.Log.Info?.Write($"Failed to tokenize HeatVision value: ({rawValue}). Discarding!");
+                        Mod.Log.Info?.Log($"Failed to tokenize HeatVision value: ({rawValue}). Discarding!");
                         heatVision = null;
                     }
                 }
                 else
                 {
-                    Mod.Log.Info?.Write($"WARNING: Invalid HeatVision value: ({rawValue}) found. Discarding!");
+                    Mod.Log.Info?.Log($"WARNING: Invalid HeatVision value: ({rawValue}) found. Discarding!");
                 }
             }
 
@@ -285,13 +285,13 @@ namespace LowVisibility.Object
                     }
                     catch (Exception)
                     {
-                        Mod.Log.Info?.Write($"Failed to tokenize NarcEffect value: ({rawValue}). Discarding!");
+                        Mod.Log.Info?.Log($"Failed to tokenize NarcEffect value: ({rawValue}). Discarding!");
                         stealth = null;
                     }
                 }
                 else
                 {
-                    Mod.Log.Info?.Write($"WARNING: Invalid NarcEffect value: ({rawValue}) found. Discarding!");
+                    Mod.Log.Info?.Log($"WARNING: Invalid NarcEffect value: ({rawValue}) found. Discarding!");
                 }
             }
 
@@ -314,13 +314,13 @@ namespace LowVisibility.Object
                     }
                     catch (Exception)
                     {
-                        Mod.Log.Info?.Write($"Failed to tokenize TagEffect value: ({rawValue}). Discarding!");
+                        Mod.Log.Info?.Log($"Failed to tokenize TagEffect value: ({rawValue}). Discarding!");
                         stealth = null;
                     }
                 }
                 else
                 {
-                    Mod.Log.Info?.Write($"WARNING: Invalid TagEffect value: ({rawValue}) found. Discarding!");
+                    Mod.Log.Info?.Log($"WARNING: Invalid TagEffect value: ({rawValue}) found. Discarding!");
                 }
             }
 
@@ -376,7 +376,7 @@ namespace LowVisibility.Object
             strength = Math.Max(0, strength);
 
             float sigMod = strength * 0.1f;
-            if (sigMod != 0) { Mod.Log.Trace?.Write($"Target:({CombatantUtils.Label(actor)}) has ECMSignatureMod:{sigMod}"); }
+            if (sigMod != 0) { Mod.Log.Trace?.Log($"Target:({CombatantUtils.Label(actor)}) has ECMSignatureMod:{sigMod}"); }
 
             return -1f * sigMod;
         }
@@ -551,9 +551,9 @@ namespace LowVisibility.Object
 
             int hexesMoved = (int)Math.Ceiling(distance / 30f);
             int numDecays = (int)Math.Floor(hexesMoved / (float)mimetic.HexesUntilDecay);
-            Mod.Log.Trace?.Write($"  -- decays = {numDecays} from currentSteps: {hexesMoved} / decayPerStep: {mimetic.HexesUntilDecay}");
+            Mod.Log.Trace?.Log($"  -- decays = {numDecays} from currentSteps: {hexesMoved} / decayPerStep: {mimetic.HexesUntilDecay}");
             int chargesRemaining = Math.Max(mimetic.MaxCharges - numDecays, 0);
-            Mod.Log.Trace?.Write($"  -- current: {chargesRemaining} = initial: {mimetic.AttackMod} - decays: {numDecays}");
+            Mod.Log.Trace?.Log($"  -- current: {chargesRemaining} = initial: {mimetic.AttackMod} - decays: {numDecays}");
 
             return chargesRemaining;
         }
@@ -565,12 +565,12 @@ namespace LowVisibility.Object
             if (zoomAttack == null || weapon.Type == WeaponType.Melee || weapon.Type == WeaponType.NotSet) { return 0; }
 
             int hexesBetween = (int)Math.Ceiling(distance / 30f);
-            Mod.Log.Trace?.Write($"  hexesBetween: {hexesBetween} = distance: {distance} / 30");
+            Mod.Log.Trace?.Log($"  hexesBetween: {hexesBetween} = distance: {distance} / 30");
 
             int numDecays = (int)Math.Floor(hexesBetween / (float)zoomAttack.HexesUntilDecay);
-            Mod.Log.Trace?.Write($"  -- decays = {numDecays} from currentSteps: {hexesBetween} / decayPerStep: {zoomAttack.HexesUntilDecay}");
+            Mod.Log.Trace?.Log($"  -- decays = {numDecays} from currentSteps: {hexesBetween} / decayPerStep: {zoomAttack.HexesUntilDecay}");
             int currentMod = HexUtils.DecayingModifier(zoomAttack.AttackMod, zoomAttack.AttackCap, zoomAttack.HexesUntilDecay, distance);
-            Mod.Log.Trace?.Write($"  -- current: {currentMod} = initial: {zoomAttack.AttackMod} - decays: {numDecays}");
+            Mod.Log.Trace?.Log($"  -- current: {currentMod} = initial: {zoomAttack.AttackMod} - decays: {numDecays}");
 
             return currentMod;
         }
@@ -580,13 +580,13 @@ namespace LowVisibility.Object
             // If we're firing indirectly, zoom doesn't count
             if (weapon.IndirectFireCapable && lofLevel < LineOfFireLevel.LOFObstructed)
             {
-                Mod.Log.Trace?.Write($"Line of fire is indirect - {weapon.UIName} cannot use zoom!");
+                Mod.Log.Trace?.Log($"Line of fire is indirect - {weapon.UIName} cannot use zoom!");
                 return false;
             }
 
             if (zoomAttack == null || weapon.Type == WeaponType.Melee || weapon.Type == WeaponType.NotSet)
             {
-                Mod.Log.Trace?.Write("Zoom vision is null, weaponType is melee or unset - cannot use zoom!");
+                Mod.Log.Trace?.Log("Zoom vision is null, weaponType is melee or unset - cannot use zoom!");
                 return false;
             }
 

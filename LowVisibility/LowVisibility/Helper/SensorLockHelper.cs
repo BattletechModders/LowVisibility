@@ -21,7 +21,7 @@ namespace LowVisibility.Helper
 
                 if (Mod.Log.Debug != null)
                 {
-                    Mod.Log.Debug?.Write(
+                    Mod.Log.Debug?.Log(
                         $"Returning minimum sensors range for {CombatantUtils.Label(source)} due to disabled sensors.");
                 }
 
@@ -32,14 +32,14 @@ namespace LowVisibility.Helper
             EWState ewState = source.GetEWState();
             if (Mod.Log.Trace != null)
             {
-                Mod.Log.Trace?.Write($"  == Sensors Range for for actor:{CombatantUtils.Label(source)}");
+                Mod.Log.Trace?.Log($"  == Sensors Range for for actor:{CombatantUtils.Label(source)}");
             }
 
             float rawRangeMulti = SensorLockHelper.GetAllSensorRangeMultipliers(source);
             float rangeMulti = rawRangeMulti + ewState.GetSensorsRangeMulti();
             if (Mod.Log.Trace != null)
             {
-                Mod.Log.Trace?.Write(
+                Mod.Log.Trace?.Log(
                     $"    rangeMulti: {rangeMulti} = rawRangeMulti: {rawRangeMulti} + sensorCheckRangeMulti: {ewState.GetSensorsRangeMulti()}");
             }
 
@@ -47,14 +47,14 @@ namespace LowVisibility.Helper
             float rangeMod = rawRangeMod * (1 + ewState.GetSensorsRangeMulti());
             if (Mod.Log.Trace != null)
             {
-                Mod.Log.Trace?.Write(
+                Mod.Log.Trace?.Log(
                     $"    rangeMod: {rangeMod} = rawRangeMod: {rawRangeMod} + sensorCheckRangeMulti: {ewState.GetSensorsRangeMulti()}");
             }
 
             float sensorsRange = ewState.GetSensorsBaseRange() * rangeMulti + rangeMod;
             if (Mod.Log.Trace != null)
             {
-                Mod.Log.Trace?.Write(
+                Mod.Log.Trace?.Log(
                     $"    sensorsRange: {sensorsRange} = baseRange: {ewState.GetSensorsBaseRange()} * rangeMult: {rangeMulti} + rangeMod: {rangeMod}");
             }
 
@@ -140,7 +140,7 @@ namespace LowVisibility.Helper
             float targetSignature = chassisSignature * shutdownMod * signatureMods;
             if (Mod.Log.Trace != null)
             {
-                Mod.Log.Trace?.Write($" Actor: {CombatantUtils.Label(target)} has signature: {targetSignature} = " +
+                Mod.Log.Trace?.Log($" Actor: {CombatantUtils.Label(target)} has signature: {targetSignature} = " +
                                      $"rawSignature: {chassisSignature} x shutdown: {shutdownMod}" +
                                      $" x (1.0 + ecmShield: {ecmShieldMod})" +
                                      $" x (1.0 + stealthMod: {stealthMod})" +
@@ -171,7 +171,7 @@ namespace LowVisibility.Helper
                 // We don't have an active source, so treat the entire allied faction as sources
                 if (Mod.Log.Trace != null)
                 {
-                    Mod.Log.Trace?.Write($"No primary lock source, assuming all allies.");
+                    Mod.Log.Trace?.Log($"No primary lock source, assuming all allies.");
                 }
 
                 sensorSources.AddRange(target.Combat.GetAllAlliesOf(target.Combat.LocalPlayerTeam));
@@ -181,7 +181,7 @@ namespace LowVisibility.Helper
                 // We have an active source, so only use that model plus any 'shares sensors' models
                 if (Mod.Log.Trace != null)
                 {
-                    Mod.Log.Trace?.Write($"Actor:({CombatantUtils.Label(source)}) is primary lock source.");
+                    Mod.Log.Trace?.Log($"Actor:({CombatantUtils.Label(source)}) is primary lock source.");
                 }
 
                 sensorSources.Add(source);
@@ -189,7 +189,7 @@ namespace LowVisibility.Helper
 
             if (Mod.Log.Trace != null)
             {
-                Mod.Log.Trace?.Write($"Checking locks from {sensorSources.Count} sources.");
+                Mod.Log.Trace?.Log($"Checking locks from {sensorSources.Count} sources.");
             }
 
             foreach (AbstractActor actor in sensorSources)
@@ -199,7 +199,7 @@ namespace LowVisibility.Helper
                 {
                     if (Mod.Log.Trace != null)
                     {
-                        Mod.Log.Trace?.Write(
+                        Mod.Log.Trace?.Log(
                             $"Increasing scanType to: ({actorScanType}) from actor:({CombatantUtils.Label(actor)}) ");
                     }
 
@@ -215,7 +215,7 @@ namespace LowVisibility.Helper
                 {
                     if (Mod.Log.Trace != null)
                     {
-                        Mod.Log.Trace?.Write(
+                        Mod.Log.Trace?.Log(
                             $"Increasing scanType to: ({sourceType}) from source:({CombatantUtils.Label(source)}) ");
                     }
 
@@ -226,8 +226,7 @@ namespace LowVisibility.Helper
             if (Mod.Log.Trace != null)
             {
                 var message = new SharedLockLogData(scanType, CombatantUtils.Label(target));
-                Mod.Log.Trace?.WriteStructured(message);
-                //Mod.Log.Debug?.Write($"Shared lock to target:({CombatantUtils.Label(target)}) is type: ({scanType})");
+                Mod.Log.Trace?.Log(message.Format());
             }
 
             return scanType;
@@ -261,7 +260,7 @@ namespace LowVisibility.Helper
                 // If they are us, or allied, automatically give sensor details
                 if (Mod.Log.Trace != null)
                 {
-                    Mod.Log.Trace?.Write(
+                    Mod.Log.Trace?.Log(
                         $"  source:{CombatantUtils.Label(source)} is friendly to target:{CombatantUtils.Label(target)}. Forcing full visibility.");
                 }
 
@@ -273,7 +272,7 @@ namespace LowVisibility.Helper
                 // If we're dead, we can't have vision or sensors. If we're off the map, we can't either. If the target is off the map, we can't see it.                
                 if (Mod.Log.Trace != null)
                 {
-                    Mod.Log.Trace?.Write(
+                    Mod.Log.Trace?.Log(
                         $"  source:{CombatantUtils.Label(source)} is dead or dying. Forcing no visibility.");
                 }
 
@@ -285,7 +284,7 @@ namespace LowVisibility.Helper
                 // If the target is dead, we can't have sensor but we have vision 
                 if (Mod.Log.Trace != null)
                 {
-                    Mod.Log.Trace?.Write(
+                    Mod.Log.Trace?.Log(
                         $"  target:{CombatantUtils.Label(target)} is dead or dying. Forcing no sensor lock, vision based upon visibility.");
                 }
 
@@ -296,7 +295,7 @@ namespace LowVisibility.Helper
             {
                 if (Mod.Log.Trace != null)
                 {
-                    Mod.Log.Trace?.Write($"  source as is teleported off screen. Skipping.");
+                    Mod.Log.Trace?.Log($"  source as is teleported off screen. Skipping.");
                 }
 
                 return SensorScanType.NoInfo;
@@ -306,7 +305,7 @@ namespace LowVisibility.Helper
             {
                 if (Mod.Log.Debug != null)
                 {
-                    Mod.Log.Debug?.Write(
+                    Mod.Log.Debug?.Log(
                         $"Sensors disabled for source: {CombatantUtils.Label(source)}, returning no info.");
                 }
 
@@ -318,7 +317,7 @@ namespace LowVisibility.Helper
             float sensorRangeVsTarget = SensorLockHelper.GetAdjustedSensorRange(source, target);
             if (Mod.Log.Trace != null)
             {
-                Mod.Log.Trace?.Write(
+                Mod.Log.Trace?.Log(
                     $"SensorLockHelper - source: {CombatantUtils.Label(source)} sensorRangeVsTarget: {sensorRangeVsTarget} vs distance: {distance}");
             }
 
@@ -331,7 +330,7 @@ namespace LowVisibility.Helper
                 SensorScanType buildingLock = sourceState.GetCurrentEWCheck() > 0 ? SensorScanType.ArmorAndWeaponType : SensorScanType.NoInfo;
                 if (Mod.Log.Trace != null)
                 {
-                    Mod.Log.Trace?.Write(
+                    Mod.Log.Trace?.Log(
                         $"  target:{CombatantUtils.Label(targetBuilding)} is a building with lockState:{buildingLock}");
                 }
 
@@ -348,7 +347,7 @@ namespace LowVisibility.Helper
                     SensorScanType narcLock = HasNarcBeaconDetection(target, sourceState, targetState) ? SensorScanType.LocationAndType : SensorScanType.NoInfo;
                     if (Mod.Log.Trace != null)
                     {
-                        Mod.Log.Trace?.Write(
+                        Mod.Log.Trace?.Log(
                             $"  source:{CombatantUtils.Label(source)} is out of range, lock from Narc is:{narcLock}");
 
                     }
@@ -362,7 +361,7 @@ namespace LowVisibility.Helper
                     {
                         if (Mod.Log.Trace != null)
                         {
-                            Mod.Log.Trace?.Write($"  target is teleported off screen. Skipping.");
+                            Mod.Log.Trace?.Log($"  target is teleported off screen. Skipping.");
                         }
                     }
                     else
@@ -381,7 +380,7 @@ namespace LowVisibility.Helper
 
                     if (Mod.Log.Trace != null)
                     {
-                        Mod.Log.Trace?.Write(
+                        Mod.Log.Trace?.Log(
                             $"SensorLockHelper - source:{CombatantUtils.Label(source)} has sensorLock:({sensorLock}) vs " +
                             $"target:{CombatantUtils.Label(target)}");
                     }
@@ -393,7 +392,7 @@ namespace LowVisibility.Helper
             {
                 if (Mod.Log.Info != null)
                 {
-                    Mod.Log.Info?.Write(
+                    Mod.Log.Info?.Log(
                         $"SensorLockHelper - fallthrough case for target: {CombatantUtils.Label(target)} with type: {target.GetType()}. Returning NoLock!");
                 }
 
@@ -415,7 +414,7 @@ namespace LowVisibility.Helper
         {
             if (Mod.Log.Trace != null)
             {
-                Mod.Log.Trace?.Write(
+                Mod.Log.Trace?.Log(
                     $"Calculating SensorInfo from source: ({CombatantUtils.Label(source)}) to target: ({CombatantUtils.Label(target)})");
             }
 
@@ -431,7 +430,7 @@ namespace LowVisibility.Helper
             positiveMods += sourceState.GetCurrentEWCheck();
             if (Mod.Log.Trace != null)
             {
-                Mod.Log.Trace?.Write($" == detailsLevel from EW check = {positiveMods}");
+                Mod.Log.Trace?.Log($" == detailsLevel from EW check = {positiveMods}");
             }
 
             // --- Source: Advanced Sensors
@@ -439,7 +438,7 @@ namespace LowVisibility.Helper
             {
                 if (Mod.Log.Trace != null)
                 {
-                    Mod.Log.Trace?.Write(
+                    Mod.Log.Trace?.Log(
                         $" == source has advanced sensors, detailsLevel = {positiveMods} + {sourceState.AdvancedSensorsMod()}");
                 }
 
@@ -451,7 +450,7 @@ namespace LowVisibility.Helper
             {
                 if (Mod.Log.Trace != null)
                 {
-                    Mod.Log.Trace?.Write(
+                    Mod.Log.Trace?.Log(
                         $" == source is jammed by ECM, detailsLevel = {ecmNegativeMods} - {sourceState.GetRawECMJammed()}");
                 }
 
@@ -469,7 +468,7 @@ namespace LowVisibility.Helper
                 {
                     if (Mod.Log.Trace != null)
                     {
-                        Mod.Log.Trace?.Write(
+                        Mod.Log.Trace?.Log(
                             $" == target is shielded by ECM, detailsLevel = {ecmNegativeMods} - {targetState.ECMDetailsMod(sourceState)}");
                     }
 
@@ -481,7 +480,7 @@ namespace LowVisibility.Helper
                 {
                     if (Mod.Log.Trace != null)
                     {
-                        Mod.Log.Trace?.Write(
+                        Mod.Log.Trace?.Log(
                             $" == target has stealth, detailsLevel = {negativeMods} - {targetState.StealthDetailsMod()}");
                     }
 
@@ -494,7 +493,7 @@ namespace LowVisibility.Helper
                 {
                     if (Mod.Log.Trace != null)
                     {
-                        Mod.Log.Trace?.Write(
+                        Mod.Log.Trace?.Log(
                             $" == target is NARC'd, detailsLevel = {positiveMods} + {targetState.NarcDetailsMod(sourceState)}");
                     }
 
@@ -507,7 +506,7 @@ namespace LowVisibility.Helper
                 {
                     if (Mod.Log.Trace != null)
                     {
-                        Mod.Log.Trace?.Write(
+                        Mod.Log.Trace?.Log(
                             $" == target is tagged, detailsLevel = {positiveMods} + {targetState.TagDetailsMod(sourceState)}");
                     }
 
@@ -519,7 +518,7 @@ namespace LowVisibility.Helper
                 {
                     if (Mod.Log.Trace != null)
                     {
-                        Mod.Log.Trace?.Write(
+                        Mod.Log.Trace?.Log(
                             $" == target is pinged by probe, detailsLevel = {positiveMods} + {targetState.PingedByProbeMod()}");
                     }
 
@@ -532,7 +531,7 @@ namespace LowVisibility.Helper
             {
                 if (Mod.Log.Trace != null)
                 {
-                    Mod.Log.Trace?.Write(
+                    Mod.Log.Trace?.Log(
                         $"  == negatives exceed cap, setting negative penalty to Sensors.MaxECMDetailsPenalty: {Mod.Config.Sensors.MaxECMDetailsPenalty}");
                 }
 
@@ -542,14 +541,14 @@ namespace LowVisibility.Helper
             int detailLevel = positiveMods + negativeMods + ecmNegativeMods;
             if (Mod.Log.Trace != null)
             {
-                Mod.Log.Trace?.Write(
+                Mod.Log.Trace?.Log(
                     $"  == detailsTotal: {detailLevel} = positiveMods: {positiveMods} + negativeMods: {negativeMods}");
             }
 
             SensorScanType sensorInfo = SensorScanTypeHelper.DetectionLevelForCheck(detailLevel);
             if (Mod.Log.Trace != null)
             {
-                Mod.Log.Trace?.Write($" == Calculated sensorInfo as: ({sensorInfo})");
+                Mod.Log.Trace?.Log($" == Calculated sensorInfo as: ({sensorInfo})");
             }
 
             return sensorInfo;

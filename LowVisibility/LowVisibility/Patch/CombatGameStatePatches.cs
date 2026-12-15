@@ -11,12 +11,12 @@ namespace LowVisibility.Patch
     {
         public static void Postfix(CombatGameState __instance)
         {
-            Mod.Log.Trace?.Write("CGS:_I entered.");
+            Mod.Log.Trace?.Log("CGS:_I entered.");
             DataManager dm = UnityGameInstance.BattleTechGame.DataManager;
             LoadRequest loadRequest = dm.CreateLoadRequest();
 
             // Need to load each unique icon
-            Mod.Log.Info?.Write("LOADING EFFECT ICONS...");
+            Mod.Log.Info?.Log("LOADING EFFECT ICONS...");
             loadRequest.AddLoadRequest<SVGAsset>(BattleTechResourceType.SVGAsset, Mod.Config.Icons.ElectronicWarfare, null);
             loadRequest.AddLoadRequest<SVGAsset>(BattleTechResourceType.SVGAsset, Mod.Config.Icons.SensorsDisabled, null);
             loadRequest.AddLoadRequest<SVGAsset>(BattleTechResourceType.SVGAsset, Mod.Config.Icons.VisionAndSensors, null);
@@ -31,7 +31,7 @@ namespace LowVisibility.Patch
             loadRequest.AddLoadRequest<SVGAsset>(BattleTechResourceType.SVGAsset, Mod.Config.Icons.TargetActiveProbePingedMark, null);
 
             loadRequest.ProcessRequests();
-            Mod.Log.Info?.Write("  ICON LOADING COMPLETE!");
+            Mod.Log.Info?.Log("  ICON LOADING COMPLETE!");
 
             ModState.Combat = __instance;
         }
@@ -43,7 +43,7 @@ namespace LowVisibility.Patch
     {
         static void Postfix()
         {
-            Mod.Log.Trace?.Write("CGS:OCGD - entered.");
+            Mod.Log.Trace?.Log("CGS:OCGD - entered.");
 
             ModState.Reset();
         }
@@ -56,7 +56,7 @@ namespace LowVisibility.Patch
         {
             if (EWState.InBatchProcess)
             {
-                Mod.Log.Error?.Write($"Something has gone wrong in refreshing visibility cache, resetting.");
+                Mod.Log.Error?.Log($"Something has gone wrong in refreshing visibility cache, resetting.");
                 EWState.ResetCache();
             }
         }

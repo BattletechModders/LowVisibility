@@ -64,7 +64,7 @@ namespace LowVisibility.Helper
             {
                 name = fullName;
             }
-            Mod.Log.Debug?.Write($"GetNonHostileMechName - name:({name}) from displayName: ({displayName}) fullName:({fullName})");
+            Mod.Log.Debug?.Log($"GetNonHostileMechName - name:({name}) from displayName: ({displayName}) fullName:({fullName})");
             return name;
         }
 
@@ -75,29 +75,29 @@ namespace LowVisibility.Helper
 
             if (visLevel >= VisibilityLevel.Blip0Minimum)
             {
-                Mod.Log.Trace?.Write($"GetEnemyUnitName - visLevel {visLevel} >= VisibilityLevel.Blip0Minimum");
+                Mod.Log.Trace?.Log($"GetEnemyUnitName - visLevel {visLevel} >= VisibilityLevel.Blip0Minimum");
                 if (sensorScanType == SensorScanType.LocationAndType)
                 {
-                    Mod.Log.Trace?.Write($"GetEnemyUnitName - sensorScanType {sensorScanType} == SensorScanType.LocationAndType");
+                    Mod.Log.Trace?.Log($"GetEnemyUnitName - sensorScanType {sensorScanType} == SensorScanType.LocationAndType");
                     name = GetTypeName(typeName, unitTypeKey);
                 }
                 else if (sensorScanType == SensorScanType.ArmorAndWeaponType)
                 {
-                    Mod.Log.Trace?.Write($"GetEnemyUnitName - sensorScanType {sensorScanType} == SensorScanType.ArmorAndWeaponType");
+                    Mod.Log.Trace?.Log($"GetEnemyUnitName - sensorScanType {sensorScanType} == SensorScanType.ArmorAndWeaponType");
                     name = chassisName;
                 }
                 else if (sensorScanType == SensorScanType.StructAndWeaponID)
                 {
-                    Mod.Log.Trace?.Write($"GetEnemyUnitName - sensorScanType {sensorScanType} == SensorScanType.StructAndWeaponID");
+                    Mod.Log.Trace?.Log($"GetEnemyUnitName - sensorScanType {sensorScanType} == SensorScanType.StructAndWeaponID");
                     name = partialName ?? fullName;
                 }
                 else if (sensorScanType == SensorScanType.AllInformation)
                 {
-                    Mod.Log.Trace?.Write($"GetEnemyUnitName - sensorScanType {sensorScanType} == SensorScanType.AllInformation");
+                    Mod.Log.Trace?.Log($"GetEnemyUnitName - sensorScanType {sensorScanType} == SensorScanType.AllInformation");
                     name = fullName;
                 }
             }
-            Mod.Log.Debug?.Write($"GetEnemyUnitName - name:({name}) from VisibilityLevel: ({visLevel}) SensorScanType: ({sensorScanType}) fullName: ({fullName}) partialName:({partialName}) chassisName: ({chassisName}) UnitType: ({unitTypeKey})");
+            Mod.Log.Debug?.Log($"GetEnemyUnitName - name:({name}) from VisibilityLevel: ({visLevel}) SensorScanType: ({sensorScanType}) fullName: ({fullName}) partialName:({partialName}) chassisName: ({chassisName}) UnitType: ({unitTypeKey})");
             return name;
         }
 

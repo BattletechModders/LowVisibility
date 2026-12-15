@@ -1,0 +1,78 @@
+{
+  "Debug": false,
+  "Trace": false,
+  "Icons": {
+    "ElectronicWarfare": "ECMGear",
+    "SensorsDisabled": "lv_sight-disabled",
+    "VisionAndSensors": "lv_cyber-eye",
+    "TargetSensorsMark": "lv_radar-sweep",
+    "TargetVisualsMark": "lv_brass-eye",
+    "TargetTaggedMark": "lv_target-laser",
+    "TargetNarcedMark": "lv_radio-tower",
+    "TargetStealthMark": "lv_robber-mask",
+    "TargetMimeticMark": "lv_static",
+    "TargetECMShieldedMark": "lv_eye-shield",
+    "TargetActiveProbePingedMark": "lv_eye-target",
+    "MarkColorPlayerPositive": [
+      1,
+      0,
+      0.062,
+      1
+    ],
+    "MarkColorPlayerNegative": [
+      0,
+      0.901,
+      0.098,
+      1
+    ]
+  },
+  "Toggles": {
+    "LogEffectsOnMove": false,
+    "ShowNightVision": true,
+    "MimeticUsesGhost": true
+  },
+  "Sensors": {
+    "MechRange": 360,
+    "TrooperRange": 180,
+    "VehicleRange": 270,
+    "TurretRange": 450,
+    "UnknownRange": 180,
+    "MinimumRange": 180,
+    "SensorsOfflineAtSpawn": true,
+    "MaxECMDetailsPenalty": -11,
+    "MinSignature" : 0.05,
+    "Hardcap": 1500
+  },
+  "Vision": {
+    "RangeBright": 450,
+    "RangeDim": 330,
+    "RangeDark": 210,
+    "RangeMultiRainSnow": 0.8,
+    "RangeMultiLightFog": 0.6,
+    "RangeMultiHeavyFog": 0.4,
+    "MinimumRange": 90,
+    "ScanRange": 210,
+    "Hardcap": 1000
+  },
+  "FogOfWar": {
+    "RedrawFogOfWarOnActivation": false,
+    "ShowTerrainThroughFogOfWar": true
+  },
+  "Attack": {
+    "NoSensorsPenalty": 7,
+    "NoVisualsPenalty": 5,
+    "FiringBlindPenalty": 13,
+    "ShieldedMulti": 1,
+    "JammedMulti": 1
+  },
+  "Probability": {
+    "Sigma": 3,
+    "Mu": -1
+  },
+  "Integrations": {
+    "IRTweaks": {
+      "CombatLogNames": 0,
+      "EnableLogging": false
+    }
+  }
+}
